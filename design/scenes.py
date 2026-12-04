@@ -11,6 +11,23 @@ PAL = {
 PAPER, INK2, RED, YEL, GRN, CYAN = '#f5f0d8', '#2b2118', '#e34c26', '#f2cc60', '#7ee787', '#56d4dd'
 W, H = 220, 70
 
+U = 4
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+def R(x, y, w, h, col, extra=''):
+    return f'<rect x="{x*U}" y="{y*U}" width="{w*U}" height="{h*U}" fill="{col}" {extra}/>'
+def esc(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+def clip(t, n):
+    """Cut to n columns, counting wide (CJK) characters as two."""
+    out, w = '', 0
+    for ch in t:
+        cw = 2 if ord(ch) > 0x2E7F else 1
+        if w + cw > n: return out.rstrip() + '…'
+        out += ch; w += cw
+    return out
+BLINK = '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}'
+PULSE = '@keyframes pulse{0%,100%{opacity:0}50%{opacity:1}}'
+
 def base(p, name):
     c = Canvas(W, H)
     c.rect(0, 0, W, H, p['wall'])
@@ -46,7 +63,10 @@ def reeltime(p):
         lit = (k == 5); body = YEL if lit else p['seat']; edge = '#9d923b' if lit else p['seat2']
         c.rect(x+1, 48, 10, 1, edge); c.rect(x, 49, 12, 11, body)
         c.rect(x, 59, 12, 2, edge); c.rect(x-1, 54, 1, 7, edge); c.rect(x+12, 54, 1, 7, edge)
-    return c, 'ReelTime: a cinema screen counting down a focus session, a torn ticket and a row of seats with one lit'
+    ov = R(sx+3, sy+3, 2, 2, '#0b0e14', 'style="opacity:0;animation:blink 2s steps(1) infinite"')
+    ov += R(76, 49, 12, 11, '#fff3b0', 'style="opacity:0;animation:pulse 3s ease-in-out infinite"')
+    ov += ''.join(R(bx+31+i*3, by+1, 2, 2, '#f4e9d4', f'style="opacity:0;animation:pulse 6s steps(1) {i}s infinite"') for i in range(3))
+    return c, 'ReelTime: a cinema screen counting down a focus session, a torn ticket and a row of seats with one lit', ov, BLINK + PULSE
 
 def thumbstap(p):
     c, _ = base(p, 'THUMBSTAP')
@@ -76,7 +96,10 @@ def thumbstap(p):
     # dotted link from the pad to the grid
     for x in range(87, 131, 3): c.px(x, 34, p['metal'])
     c.text(134, 45, '> TAP TAP', p['hint'])
-    return c, 'Thumbstap: a thumb contact on a trackpad opens a floating grid of apps'
+    css = '@keyframes tap{0%,12%{opacity:0}13%,20%{opacity:1}21%,45%{opacity:0}46%,100%{opacity:1}}@keyframes pick{0%,45%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}'
+    ov = R(38, 38, 24, 8, p['metal2'], 'style="opacity:0;animation:tap 3s steps(1) infinite"')
+    ov += R(gx+34, gy+14, 8, 7, '#ffffff', 'style="animation:pick 3s linear infinite"') + R(gx+35, gy+15, 6, 5, '#4f8cff')
+    return c, 'Thumbstap: a thumb contact on a trackpad opens a floating grid of apps', ov, css
 
 PIG = ["..PP....PP..",
        ".PPPPPPPPPP.",
@@ -97,9 +120,6 @@ def sobi(p):
     c.rect(px0+2, py0+14, 20, 4, '#11151d')                              # robe
     c.sprite(px0, py0, PIG, {'P': '#f4a6b8', 'K': '#2b2118', 'S': '#e87f9a', 'D': '#943119', 'W': '#f5f0d8'}, 2)
     c.rect(px0+10, py0+15, 4, 2, '#f5f0d8')                              # collar
-    # gavel raised on the right
-    c.rect(186, 30, 12, 6, p['wood2']); c.rect(185, 31, 1, 4, YEL); c.rect(198, 31, 1, 4, YEL)
-    c.rect(191, 36, 2, 8, p['wood2'])
     # scales emblem on the left of the bench
     c.rect(128, 30, 1, 14, p['gold']); c.rect(121, 31, 15, 1, p['gold'])
     c.rect(119, 35, 6, 1, p['gold']); c.rect(132, 35, 6, 1, p['gold'])
@@ -114,7 +134,9 @@ def sobi(p):
     c.rect(vx, vy, 34, 20, p['ink']); c.rect(vx+1, vy+1, 32, 18, PAPER)
     for i, w in enumerate((20, 16, 22)): c.rect(vx+4, vy+4+i*4, w, 1, '#9198a1')
     c.rect(vx+22, vy+10, 8, 8, '#943119'); c.rect(vx+23, vy+9, 6, 10, '#943119'); c.rect(vx+24, vy+12, 4, 4, RED)
-    return c, 'Sobi Tribunal: a pig judge at the bench with a gavel, a receipt as evidence and a sealed verdict'
+    css = '@keyframes gavel{0%,70%{transform:translateY(0)}78%{transform:translateY(8px)}86%{transform:translateY(0)}92%{transform:translateY(8px)}100%{transform:translateY(0)}}'
+    ov = '<g style="animation:gavel 4s ease-in infinite">' + R(186, 28, 12, 6, p['wood2']) + R(185, 29, 1, 4, YEL) + R(198, 29, 1, 4, YEL) + R(191, 34, 2, 8, p['wood2']) + '</g>'
+    return c, 'Sobi Tribunal: a pig judge at the bench with a gavel, a receipt as evidence and a sealed verdict', ov, css
 
 def speakup(p):
     c, _ = base(p, 'SPEAKUP')
@@ -123,7 +145,7 @@ def speakup(p):
     vx, vy, vw, vh = 150, 7, 62, 32
     monitor(c, p, vx, vy, vw, vh)
     for i in range(7): c.rect(vx+26+i, vy+8+i if i < 4 else vy+8+i, 1, 13-2*i if i < 7 else 1, '#f4e9d4') if 13-2*i > 0 else None
-    c.rect(vx+6, vy+26, vw-12, 2, '#30363d'); c.rect(vx+6, vy+26, 22, 2, '#b083f0'); c.rect(vx+27, vy+25, 2, 4, '#f4e9d4')
+    c.rect(vx+6, vy+26, vw-12, 2, '#b083f0')
     # coaching note bubble
     bx, by = 106, 9
     c.rect(bx, by, 36, 18, p['ink']); c.rect(bx+1, by+1, 34, 16, PAPER)
@@ -138,7 +160,10 @@ def speakup(p):
     # link from the marked stretch to the viewer
     c.rect(72, 55, 109, 1, p['line']); c.rect(180, 41, 1, 15, p['line'])
     c.text(76, 29, '00:31', p['hint'])
-    return c, 'SpeakUp: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer'
+    css = PULSE + '@keyframes knob{from{transform:translateX(0)}to{transform:translateX(184px)}}'
+    ov = R(vx+6, vy+25, 2, 4, '#f4e9d4', 'style="animation:knob 8s linear infinite"')
+    ov += R(45, 31, 27, 25, '#f2cc60', 'style="opacity:0;animation:pulse 2s ease-in-out infinite" fill-opacity="0.18"')
+    return c, 'SpeakUp: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer', ov, css
 
 def vispresso(p):
     c, _ = base(p, 'VISPRESSO')
@@ -161,10 +186,11 @@ def vispresso(p):
     sx0, sx1 = tx+69, tx+138
     c.rect(sx0, ty+1, sx1-sx0, 1, CYAN); c.rect(sx0, ty+th-2, sx1-sx0, 1, CYAN)
     c.rect(sx0-2, ty, 3, th, RED); c.rect(sx1-1, ty, 3, th, RED)
-    c.rect(tx+112, ty-2, 1, th+4, '#ffffff'); c.rect(tx+110, ty-3, 5, 2, '#ffffff')
     for i in range(0, tw_, 8): c.rect(tx+i, ty+th+1, 1, 2 if i % 40 else 3, p['metal'])
     c.text(10, 30, 'IN 00:31', p['hint']); c.text(62, 30, 'OUT 00:58', p['hint'])
-    return c, 'Vispresso: a source preview above a timeline with a selected clip, in and out handles and a playhead'
+    css = '@keyframes play{from{transform:translateX(0)}to{transform:translateX(264px)}}'
+    ov = '<g style="animation:play 6s linear infinite">' + R(sx0+1, ty-2, 1, th+4, '#ffffff') + R(sx0-1, ty-3, 5, 2, '#ffffff') + '</g>'
+    return c, 'Vispresso: a source preview above a timeline with a selected clip, in and out handles and a playhead', ov, css
 
 CAT = ["G.....G.....",
        "GG...GG.....",
@@ -201,65 +227,193 @@ def shelf_objects(c, p, cx, sy):
     c.rect(x+15, y+4, 4, 4, YEL)
     c.rect(x-1, y-1, 2, 18, RED); c.rect(x+25, y-1, 2, 18, RED)
 
-def header(p):
-    """Profile header: my room. Nameplate, a shelf with one object per project, a film poster, a window and the desk."""
-    HH = 112; dark = p['wall'] == '#232a3b'
+CAT = ["G.....G.....",
+       "GG...GG.....",
+       "GGGGGGG.....",
+       "GYGGGYG.....",
+       "GGGNGGG.....",
+       ".GGGGG......",
+       ".GDGDG......",
+       "GGWWWGG.....",
+       "GGWWWGG.....",
+       "GGWWWGG.....",
+       "GGGGGGG.....",
+       "GGGGGGGG...."]
+CATG = '#8b93a1'
+
+def shelf_objects(c, p, cx, sy):
+    """One object per project, standing on a shelf whose top is at sy."""
+    y = sy-16
+    x = cx[0]-13                                                        # ReelTime: a ticket
+    c.rect(x, y, 26, 16, p['ink']); c.rect(x+1, y+1, 24, 14, PAPER)
+    c.text(x+3, y+5, 'F6', INK2)
+    for yy in range(y+1, y+15, 2): c.px(x+17, yy, RED)
+    for i in range(3): c.rect(x+19+i*2, y+3, 1, 10, INK2)
+    x = cx[1]-13                                                        # Thumbstap: a trackpad with a thumb contact
+    c.rect(x, y, 26, 16, p['metal']); c.rect(x+1, y+1, 24, 13, p['metal2'])
+    c.rect(x+9, y+5, 8, 1, p['frame']); c.rect(x+7, y+6, 12, 3, p['frame']); c.rect(x+9, y+9, 8, 1, p['frame'])
+    c.rect(x+8, y+6, 10, 3, YEL)
+    x = cx[2]-12                                                        # Sobi Tribunal: the pig judge
+    c.sprite(x, y, PIG, {'P': '#f4a6b8', 'K': '#2b2118', 'S': '#e87f9a', 'D': '#943119', 'W': '#f5f0d8'}, 2)
+    x = cx[3]-13                                                        # SpeakUp: a waveform plaque
+    c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 14, '#0b0e14')
+    for i, h in enumerate([2, 4, 8, 5, 10, 12, 7, 9, 4, 6, 2]):
+        c.rect(x+2+i*2, y+8-h//2, 1, h, '#f2cc60' if 3 <= i <= 6 else '#9198a1')
+    x = cx[4]-13                                                        # Vispresso: a clip between trim handles
+    c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 6, '#3b5b8c'); c.rect(x+1, y+7, 24, 2, '#e8a65d'); c.rect(x+1, y+9, 24, 6, '#1f4068')
+    c.rect(x+15, y+4, 4, 4, YEL)
+    c.rect(x-1, y-1, 2, 18, RED); c.rect(x+25, y-1, 2, 18, RED)
+
+WEATHER_WORD = {'clear': 'clear', 'cloudy': 'cloudy', 'rain': 'raining', 'snow': 'snowing'}
+def header(p, d):
+    """My room. The monitor scrolls recent public commits, the window shows the weather in Seoul,
+    and the desk holds a book for each language I use most."""
+    HH = 112; dark = p['wall'] == '#232a3b'; wx_ = d.get('weather', 'clear')
     c = Canvas(W, HH)
     c.rect(0, 0, W, HH, p['wall'])
     for x in range(0, W, 8): c.rect(x, 0, 1, HH, p['wall2'])
-    # nameplate and tagline, top left like the project cards
-    name = 'JINSU PARK'; tw = Canvas.text_w(name, 2)
+    name = (d.get('name') or 'Jinsu Park').upper(); tw = Canvas.text_w(name, 2)
     c.rect(8, 6, tw+10, 20, p['ink']); c.rect(10, 8, tw+6, 16, p['cream'])
     c.text(13, 9, name, p['ink'], 2)
     c.text(10, 31, 'WEB - IPHONE - MAC', p['hint'])
-    # window, top right
+    # window
     wx, wy, ww, wh = 160, 8, 50, 36
-    c.rect(wx-2, wy-2, ww+4, wh+4, p['ink'])
-    c.rect(wx, wy, ww, wh, '#0b1a3a' if dark else '#a9d6f5')
-    if dark:
-        for sx, sy_ in ((6, 5), (17, 12), (30, 4), (41, 9), (11, 25), (36, 22), (45, 29), (24, 30)): c.px(wx+sx, wy+sy_, '#c9d1d9')
-        c.rect(wx+36, wy+12, 6, 6, '#f5f0d8'); c.rect(wx+38, wy+12, 4, 4, '#0b1a3a')        # crescent moon
-    else:
-        c.rect(wx+34, wy+6, 8, 8, '#f2cc60')                                              # sun
-        c.rect(wx+6, wy+18, 16, 4, '#ffffff'); c.rect(wx+10, wy+15, 9, 3, '#ffffff')      # cloud
-        c.rect(wx+28, wy+26, 14, 3, '#ffffff')
-    c.rect(wx+ww//2-1, wy, 2, wh, p['ink']); c.rect(wx, wy+wh//2-1, ww, 2, p['ink'])
+    sky = {'clear': '#0b1a3a', 'cloudy': '#161d33', 'rain': '#141a2c', 'snow': '#1c2440'}[wx_] if dark else \
+          {'clear': '#a9d6f5', 'cloudy': '#c3d3e0', 'rain': '#aab6c2', 'snow': '#d5dde5'}[wx_]
+    c.rect(wx-2, wy-2, ww+4, wh+4, p['ink']); c.rect(wx, wy, ww, wh, sky)
     c.rect(wx-4, wy+wh+2, ww+8, 2, p['wood2'])
+    css = BLINK + PULSE + ('@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(220px)}}'
+          '@keyframes fall{from{transform:translateY(-16px)}to{transform:translateY(160px)}}'
+          '@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(var(--h))}}'
+          '@keyframes tail{0%,60%{transform:translateY(0)}70%,90%{transform:translateY(-8px)}100%{transform:translateY(0)}}'
+          '@keyframes eye{0%,94%{opacity:0}95%,100%{opacity:1}}')
+    ov = f'<clipPath id="win"><rect x="{wx*U}" y="{wy*U}" width="{ww*U}" height="{wh*U}"/></clipPath><g clip-path="url(#win)">'
+    if dark and wx_ in ('clear', 'cloudy'):
+        for i, (sx, sy_) in enumerate(((6, 5), (17, 12), (30, 4), (41, 9), (11, 25), (36, 22), (45, 29), (24, 30))):
+            ov += R(wx+sx, wy+sy_, 1, 1, '#c9d1d9', f'style="animation:pulse {3+i%3}s ease-in-out {i*0.4}s infinite"')
+    if wx_ == 'clear':
+        ov += (R(wx+36, wy+10, 6, 6, '#f5f0d8') + R(wx+38, wy+10, 4, 4, sky)) if dark else R(wx+34, wy+6, 8, 8, '#f2cc60')
+    if wx_ != 'clear' or not dark:
+        cc = '#3b4252' if dark else '#ffffff'
+        n = 1 if wx_ == 'clear' else 3
+        for i in range(n):
+            y0 = wy + 6 + i*9
+            ov += (f'<g style="animation:drift {26+i*7}s linear {-i*9}s infinite">' + R(wx, y0+2, 16, 4, cc) + R(wx+4, y0, 9, 3, cc) + '</g>')
+    if wx_ in ('rain', 'snow'):
+        for i in range(10):
+            col, w_, h_, dur = ('#79c0ff', 1, 3, 0.9) if wx_ == 'rain' else ('#ffffff', 1, 1, 4.0)
+            ov += R(wx+3+i*5, wy, w_, h_, col, f'style="animation:fall {dur+(i%3)*0.3}s linear {-(i*0.37)%dur:.2f}s infinite"')
+    ov += '</g>' + R(wx+ww//2-1, wy, 2, wh, p['ink']) + R(wx, wy+wh//2-1, ww, 2, p['ink'])
     # shelf with one object per project
-    sy = 66
-    cx = [22, 52, 82, 112, 142]
-    c.rect(6, sy, 152, 3, p['wood2']); c.rect(6, sy+3, 152, 1, p['wood'])
-    for x in (16, 80, 146): c.rect(x, sy+4, 3, 4, p['wood'])
+    sy = 66; cx = [20, 48, 76, 104, 132]
+    c.rect(4, sy, 144, 3, p['wood2']); c.rect(4, sy+3, 144, 1, p['wood'])
+    for x in (12, 74, 138): c.rect(x, sy+4, 3, 4, p['wood'])
     shelf_objects(c, p, cx, sy)
     # floor
     fy = 98
     c.rect(0, fy, W, HH-fy, p['floor']); c.rect(0, fy, W, 1, p['floor2'])
     for x in range(0, W, 40): c.rect(x+6, fy+6, 30, 1, p['floor2'])
-    # film poster leaning on the wall (the print from ReelTime's lobby)
+    # film poster (the print from ReelTime's lobby)
     c.rect(14, 74, 26, 24, p['ink']); c.rect(15, 75, 24, 22, '#2456b8')
     c.text(18, 80, '132', '#f2cc60'); c.rect(18, 90, 14, 1, '#c9d1d9'); c.rect(18, 93, 9, 1, '#c9d1d9')
-    # a gray cat sitting by the poster
-    c.sprite(54, 74, CAT, {'G': '#8b93a1', 'D': '#5b6472', 'Y': '#f2cc60', 'N': '#f4a6b8', 'W': '#f5f0d8'}, 2)
+    # cat: blinks, tail flicks
+    c.sprite(52, 74, CAT, {'G': CATG, 'D': '#5b6472', 'Y': '#f2cc60', 'N': '#f4a6b8', 'W': '#f5f0d8'}, 2)
+    ov += R(54, 80, 2, 2, CATG, 'style="opacity:0;animation:eye 5s steps(1) infinite"') + R(62, 80, 2, 2, CATG, 'style="opacity:0;animation:eye 5s steps(1) infinite"')
+    ov += '<g style="animation:tail 3s steps(1) infinite">' + R(72, 90, 2, 6, CATG) + R(68, 94, 4, 2, CATG) + '</g>' + R(68, 96, 6, 2, CATG)
     # desk
-    dx, dy = 92, 84
-    c.rect(dx, dy, 122, 3, p['wood2']); c.rect(dx+2, dy+3, 118, 2, p['wood'])
-    c.rect(dx+6, dy+5, 3, 9, p['wood']); c.rect(dx+113, dy+5, 3, 9, p['wood'])
-    # monitor with code
-    mx, my, mw, mh = 166, 56, 42, 22
+    dx, dy = 84, 84
+    c.rect(dx, dy, 132, 3, p['wood2']); c.rect(dx+2, dy+3, 128, 2, p['wood'])
+    c.rect(dx+6, dy+5, 3, 9, p['wood']); c.rect(dx+123, dy+5, 3, 9, p['wood'])
+    # a book for each of the languages I use most
+    bx = 88
+    for i, (lang, col) in enumerate(d.get('languages', [])[:5]):
+        h = (13, 11, 12, 10, 12)[i]
+        c.rect(bx, dy-h, 4, h, col); c.rect(bx, dy-h+2, 4, 1, '#f5f0d8'); c.rect(bx+3, dy-h, 1, h, p['ink']); bx += 4
+    c.rect(bx, dy-6, 2, 6, p['ink'])
+    # mug, phone with a countdown, trackpad
+    c.rect(113, dy-8, 9, 8, p['ink']); c.rect(122, dy-6, 2, 4, p['ink']); c.rect(114, dy-7, 7, 7, '#f5f0d8'); c.rect(115, dy-6, 5, 1, '#6b4a32')
+    c.rect(128, dy-12, 9, 12, p['ink']); c.rect(129, dy-11, 7, 10, '#0b0e14')
+    c.rect(131, dy-9, 3, 1, '#f4e9d4'); c.rect(131, dy-7, 3, 1, '#f4e9d4')
+    ov += R(130, dy-3, 5, 1, RED, 'style="animation:blink 2s steps(1) infinite"')
+    c.rect(139, dy-2, 10, 2, p['metal2']); c.rect(139, dy-1, 10, 1, p['metal'])
+    # monitor scrolling recent commits
+    mx, my, mw, mh = 152, 53, 58, 27
     c.rect(mx-2, my-2, mw+4, mh+4, p['frame']); c.rect(mx, my, mw, mh, '#0b0e14')
-    code = [(0, 14, '#b083f0'), (4, 20, '#c9d1d9'), (4, 12, '#7ee787'), (8, 22, '#c9d1d9'), (8, 9, '#f2cc60'), (4, 16, '#7ee787'), (0, 6, '#b083f0')]
-    for i, (ind, w, col) in enumerate(code): c.rect(mx+3+ind, my+3+i*3, w, 1, col)
-    c.rect(mx+18, my+mh+2, 6, 3, p['frame']); c.rect(mx+12, my+mh+5, 18, 1, p['frame'])
-    # trackpad, phone on a stand showing a countdown, mug
-    c.rect(142, dy-2, 18, 2, p['metal2']); c.rect(142, dy-1, 18, 1, p['metal'])
-    c.rect(124, dy-12, 9, 12, p['ink']); c.rect(125, dy-11, 7, 10, '#0b0e14')
-    c.rect(127, dy-9, 3, 1, '#f4e9d4'); c.rect(127, dy-7, 3, 1, '#f4e9d4'); c.rect(126, dy-3, 5, 1, RED)
-    c.rect(103, dy-8, 9, 8, p['ink']); c.rect(112, dy-6, 2, 4, p['ink']); c.rect(104, dy-7, 7, 7, '#f5f0d8'); c.rect(105, dy-6, 5, 1, '#6b4a32')
-    return c, "Jinsu Park's room: a nameplate, a shelf holding one object for each project, a film poster, a gray cat, a window and a desk with a monitor, a trackpad and a phone"
+    c.rect(mx+26, my+mh+2, 6, 3, p['frame'])
+    X, Y, WD, HT = mx*U+8, my*U, mw*U, mh*U
+    lines = d.get('commits') or [('profile', 'no recent public commits')]
+    LH = 13
+    ov += f'<text x="{X}" y="{Y+15}" font-family="{MONO}" font-size="10" fill="#9198a1">$ git log --oneline</text>'
+    ov += f'<clipPath id="scr"><rect x="{mx*U}" y="{Y+20}" width="{WD}" height="{HT-24}"/></clipPath><g clip-path="url(#scr)">'
+    ov += f'<g style="--h:-{len(lines)*LH}px;animation:scroll {max(8, len(lines)*2.2):.0f}s linear infinite">'
+    for k, (repo, msg) in enumerate(lines + lines):
+        t = clip(f'{repo}: {msg}', 35)
+        r, _, m = t.partition(': ')
+        ov += (f'<text x="{X}" y="{Y+31+k*LH}" font-family="{MONO}" font-size="10" fill="#7ee787">'
+               f'<tspan fill="#f4e9d4">{esc(r)}</tspan>{esc(": " + m) if m else ""}</text>')
+    ov += '</g></g>'
+    label = (f"{d.get('name') or 'Jinsu Park'}'s room in pixels. The monitor scrolls recent commits, the window shows that it is "
+             f"{WEATHER_WORD[wx_]} in Seoul, the shelf holds one object for each project, and a gray cat sits by a film poster.")
+    return c, label, ov, css
 
-if __name__ == '__main__':
-    out = sys.argv[1]
-    for name, fn in (('header', header), ('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso)):
+def about(p, d):
+    c = Canvas(W, 34)
+    c.rect(0, 0, W, 34, p['wall2']); c.rect(0, 0, W, 1, p['line']); c.rect(0, 33, W, 1, p['line'])
+    c.text(8, 6, '> ABOUT', p['hint'])
+    fg = p['cream'] if p['wall'] == '#232a3b' else p['ink']
+    bio = d.get('bio') or ''
+    words, rows, cur = bio.split(), [], ''
+    for w in words:
+        if len(cur) + len(w) + 1 > 78: rows.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    rows.append(cur)
+    ov = ''.join(f'<text x="32" y="{74+i*20}" font-family="{MONO}" font-size="14" fill="{fg}">{esc(r)}</text>' for i, r in enumerate(rows[:2]))
+    meta = '  ·  '.join(x for x in (d.get('location'), d.get('company'), f"{d.get('followers', 0)} followers", f"{d.get('repos', 0)} repositories") if x)
+    ov += f'<text x="32" y="{74+len(rows[:2])*20+4}" font-family="{MONO}" font-size="11" fill="{p["metal"]}">{esc(meta)}</text>'
+    ov += R(c.text_w('> ABOUT')+10, 6, 3, 7, p['hint'], 'style="animation:blink 1.2s steps(1) infinite"')
+    return c, f"About {d.get('name') or 'Jinsu Park'}: {bio}", ov, BLINK
+
+def stats(p, d):
+    HH = 32; c = Canvas(W, HH)
+    c.rect(0, 0, W, HH, p['wall'])
+    fg = p['cream'] if p['wall'] == '#232a3b' else p['ink']
+    items = [('COMMITS', str(d.get('commits_year', 0))), ('PULL REQ', str(d.get('prs', 0))),
+             ('STARS', str(d.get('stars', 0))), ('STREAK', f"{d.get('best_streak', 0)}D")]
+    for i, (k, v) in enumerate(items):
+        x = 2 + i*54
+        c.rect(x, 2, 52, HH-4, p['wall2']); c.rect(x, 2, 52, 1, p['line']); c.rect(x, HH-3, 52, 1, p['line'])
+        c.text(x+4, 5, v, fg, 2); c.text(x+4, 21, k, p['metal'])
+    return c, f"Commits this year {items[0][1]}, pull requests {items[1][1]}, stars {items[2][1]}, best streak {d.get('best_streak', 0)} days", '', ''
+
+def activity(p, d):
+    HH = 62; c = Canvas(W, HH)
+    c.rect(0, 0, W, HH, p['wall2']); c.rect(0, 0, W, 1, p['line']); c.rect(0, HH-1, W, 1, p['line'])
+    c.text(8, 6, '> ACTIVITY', p['hint'])
+    dark = p['wall'] == '#232a3b'; fg = p['cream'] if dark else p['ink']
+    lv = ['#2a3246', '#0e4429', '#006d32', '#26a641', '#39d353'] if dark else ['#d3c6ae', '#9be9a8', '#40c463', '#30a14e', '#216e39']
+    weeks = d.get('weeks', [])[-26:]
+    ov = ''
+    for i, wk in enumerate(weeks):
+        for j, n in enumerate(wk):
+            if n is None: continue
+            L = 0 if n == 0 else 1 if n < 3 else 2 if n < 6 else 3 if n < 10 else 4
+            c.rect(8+i*5, 19+j*5, 4, 4, lv[L])
+    if weeks:
+        i, j = len(weeks)-1, max(k for k, n in enumerate(weeks[-1]) if n is not None)
+        ov += R(8+i*5, 19+j*5, 4, 4, '#f2cc60', 'style="opacity:0;animation:pulse 2s ease-in-out infinite"')
+    def unit(n): return f"{n} DAY" + ('' if n == 1 else 'S')
+    for k, (lab, val) in enumerate((('STREAK', unit(d.get('streak', 0))), ('BEST', unit(d.get('best_streak', 0))), ('THIS YEAR', str(d.get('year_total', 0))))):
+        y = 7 + k*18
+        c.text(150, y, lab, p['metal']); c.text(150, y+9, val, fg)
+    return c, (f"The last {len(weeks)} weeks of contributions. Current streak {d.get('streak', 0)} days, best {d.get('best_streak', 0)} days, "
+               f"{d.get('year_total', 0)} contributions this year."), ov, PULSE
+
+def render_all(out, d):
+    for name, fn in (('header', header), ('about', about), ('stats', stats), ('activity', activity)):
         for m in ('dark', 'light'):
-            c, label = fn(PAL[m])
-            open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(label))
+            c, label, ov, css = fn(PAL[m], d)
+            open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(esc(label), overlay=ov, css=css))
+    for name, fn in (('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso)):
+        for m in ('dark', 'light'):
+            c, label, ov, css = fn(PAL[m])
+            open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(esc(label), overlay=ov, css=css))

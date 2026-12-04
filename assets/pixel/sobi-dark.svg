@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="Sobi Tribunal: a pig judge at the bench with a gavel, a receipt as evidence and a sealed verdict" shape-rendering="crispEdges">
+<style>@keyframes gavel{0%,70%{transform:translateY(0)}78%{transform:translateY(8px)}86%{transform:translateY(0)}92%{transform:translateY(8px)}100%{transform:translateY(0)}}</style>
 <clipPath id="r"><rect width="880" height="280" rx="12"/></clipPath><g clip-path="url(#r)">
 <rect x="0" y="0" width="4" height="232" fill="#1f2535"/>
 <rect x="4" y="0" width="28" height="232" fill="#232a3b"/>
@@ -116,10 +117,9 @@
 <rect x="704" y="0" width="4" height="176" fill="#1f2535"/>
 <rect x="708" y="0" width="28" height="176" fill="#232a3b"/>
 <rect x="736" y="0" width="4" height="176" fill="#1f2535"/>
-<rect x="740" y="0" width="28" height="120" fill="#232a3b"/>
-<rect x="768" y="0" width="4" height="120" fill="#1f2535"/>
-<rect x="772" y="0" width="28" height="120" fill="#232a3b"/>
-<rect x="772" y="144" width="28" height="32" fill="#232a3b"/>
+<rect x="740" y="0" width="28" height="176" fill="#232a3b"/>
+<rect x="768" y="0" width="4" height="176" fill="#1f2535"/>
+<rect x="772" y="0" width="28" height="176" fill="#232a3b"/>
 <rect x="800" y="0" width="4" height="176" fill="#1f2535"/>
 <rect x="804" y="0" width="28" height="176" fill="#232a3b"/>
 <rect x="832" y="0" width="4" height="176" fill="#1f2535"/>
@@ -267,11 +267,6 @@
 <rect x="512" y="120" width="4" height="4" fill="#f2cc60"/>
 <rect x="512" y="128" width="4" height="48" fill="#f2cc60"/>
 <rect x="608" y="120" width="80" height="16" fill="#f4a6b8"/>
-<rect x="740" y="120" width="4" height="4" fill="#232a3b"/>
-<rect x="740" y="140" width="4" height="4" fill="#232a3b"/>
-<rect x="744" y="120" width="48" height="24" fill="#6b4a32"/>
-<rect x="792" y="120" width="8" height="4" fill="#232a3b"/>
-<rect x="792" y="140" width="8" height="4" fill="#232a3b"/>
 <rect x="48" y="124" width="4" height="92" fill="#11151d"/>
 <rect x="52" y="124" width="112" height="12" fill="#f5f0d8"/>
 <rect x="52" y="140" width="112" height="12" fill="#f5f0d8"/>
@@ -281,9 +276,6 @@
 <rect x="52" y="204" width="112" height="12" fill="#f5f0d8"/>
 <rect x="164" y="124" width="4" height="92" fill="#11151d"/>
 <rect x="484" y="124" width="60" height="4" fill="#f2cc60"/>
-<rect x="740" y="124" width="4" height="16" fill="#f2cc60"/>
-<rect x="792" y="124" width="4" height="16" fill="#f2cc60"/>
-<rect x="796" y="124" width="4" height="16" fill="#232a3b"/>
 <rect x="484" y="128" width="4" height="12" fill="#f2cc60"/>
 <rect x="488" y="128" width="4" height="12" fill="#232a3b"/>
 <rect x="492" y="128" width="4" height="12" fill="#f2cc60"/>
@@ -327,8 +319,6 @@
 <rect x="632" y="160" width="32" height="8" fill="#e87f9a"/>
 <rect x="664" y="144" width="24" height="8" fill="#f4a6b8"/>
 <rect x="664" y="160" width="24" height="8" fill="#f4a6b8"/>
-<rect x="740" y="144" width="24" height="32" fill="#232a3b"/>
-<rect x="764" y="144" width="8" height="32" fill="#6b4a32"/>
 <rect x="64" y="152" width="88" height="4" fill="#9198a1"/>
 <rect x="152" y="152" width="12" height="4" fill="#f5f0d8"/>
 <rect x="228" y="152" width="12" height="4" fill="#f5f0d8"/>
@@ -423,4 +413,5 @@
 <rect x="664" y="256" width="120" height="4" fill="#33261f"/>
 <rect x="784" y="256" width="40" height="4" fill="#2b2118"/>
 <rect x="824" y="256" width="56" height="4" fill="#33261f"/>
+<g style="animation:gavel 4s ease-in infinite"><rect x="744" y="112" width="48" height="24" fill="#6b4a32" /><rect x="740" y="116" width="4" height="16" fill="#f2cc60" /><rect x="792" y="116" width="4" height="16" fill="#f2cc60" /><rect x="764" y="136" width="8" height="32" fill="#6b4a32" /></g>
 </g></svg>

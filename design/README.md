@@ -8,9 +8,10 @@ The header and the project images are pixel scenes drawn for this page. Nothing 
 
 - `assets/pixel/header-{dark,light}.svg` is the header (220 x 112 grid): a room of my own layout with a nameplate, a shelf holding one object per project, a film poster, a window and the desk.
 - `assets/pixel/{reeltime,thumbstap,sobi,speakup,vispresso}-{dark,light}.svg` are hand-coded pixel scenes on a 220 x 70 grid (4 px units, 880 x 280). They share one wall, floor, cream nameplate and accent palette.
-- `design/px.py` is the small canvas and 5 x 7 bitmap font; `design/scenes.py` draws the header and the five scenes. Regenerate with `python3 design/scenes.py assets/pixel`.
+- `design/px.py` is the small canvas and 5 x 7 bitmap font; `design/scenes.py` draws the header and the five scenes. Regenerate with `GH_TOKEN=... python3 design/build.py assets/pixel`.
 - The four generated cutaway illustrations are no longer shown on the profile. `assets/cutaway/reeltime.png` (real screenshots) still is, under the ReelTime text.
-- Everything is a static file in this repository.
+- `design/build.py` reads public GitHub data (recent commits, languages, contributions) and the weather in Seoul from Open-Meteo, then redraws `header`, `about`, `stats` and `activity`. `.github/workflows/profile.yml` runs it every six hours and commits only when something changed. No third-party image service is involved; the images are files in this repository.
+- Motion is CSS inside each SVG (commit scroll, weather, the cat, small loops in the project scenes).
 
 ## Production assets
 

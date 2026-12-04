@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="Thumbstap: a thumb contact on a trackpad opens a floating grid of apps" shape-rendering="crispEdges">
+<style>@keyframes tap{0%,12%{opacity:0}13%,20%{opacity:1}21%,45%{opacity:0}46%,100%{opacity:1}}@keyframes pick{0%,45%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}</style>
 <clipPath id="r"><rect width="880" height="280" rx="12"/></clipPath><g clip-path="url(#r)">
 <rect x="0" y="0" width="4" height="232" fill="#1f2535"/>
 <rect x="4" y="0" width="28" height="232" fill="#232a3b"/>
@@ -448,4 +449,5 @@
 <rect x="48" y="212" width="288" height="4" fill="#9198a1"/>
 <rect x="0" y="232" width="880" height="8" fill="#6b4a32"/>
 <rect x="0" y="240" width="880" height="40" fill="#563a27"/>
+<rect x="152" y="152" width="96" height="32" fill="#c9d1d9" style="opacity:0;animation:tap 3s steps(1) infinite"/><rect x="672" y="84" width="32" height="28" fill="#ffffff" style="animation:pick 3s linear infinite"/><rect x="676" y="88" width="24" height="20" fill="#4f8cff" />
 </g></svg>

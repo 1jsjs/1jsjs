@@ -67,7 +67,7 @@ class Canvas:
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
                 if ch in pal: s.rect(x+i*scale, y+j*scale, scale, scale, pal[ch])
-    def svg(s, label, radius=12):
+    def svg(s, label, radius=12, overlay='', css=''):
         u = s.u; W, H = s.w*u, s.h*u
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}" shape-rendering="crispEdges">',
                f'<clipPath id="r"><rect width="{W}" height="{H}" rx="{radius}"/></clipPath><g clip-path="url(#r)">']
@@ -88,5 +88,7 @@ class Canvas:
                     out.append(f'<rect x="{x*u}" y="{a*u}" width="{w*u}" height="{(p-a+1)*u}" fill="{c}"/>')
                     a = y
                 p = y
+        if css: out.insert(1, '<style>' + css + '</style>')
+        out.append(overlay)
         out.append('</g></svg>')
         return '\n'.join(out)

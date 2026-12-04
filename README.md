@@ -2,12 +2,20 @@
 
 <a href="https://parkjinsu.com"><picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park's room in pixels. A shelf holds one object for each project: a ticket, a trackpad, a pig judge, a waveform and a video clip. Below it are a film poster, a gray cat and a desk with a monitor, a trackpad and a phone." />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park's room in pixels. The monitor scrolls recent commits, the window shows the weather in Seoul, the shelf holds one object for each project, and a gray cat sits by a film poster." />
 </picture></a>
 
-<br/>
+<sub>The monitor scrolls my latest public commits and the window shows the weather in Seoul. The books on the desk are the languages I use most, and the shelf holds one object for each project below.</sub>
 
-Hi, I'm Jinsu. I build web apps and apps for iPhone and Mac. My recent work includes a focus app on the App Store, a trackpad launcher, speech coaching, and interfaces for reviewing video edits.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/about-light.svg" />
+  <img src="./assets/pixel/about-dark.svg" width="100%" alt="About Jinsu Park: web apps and apps for iPhone and Mac" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/stats-light.svg" />
+  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="Commits this year, pull requests, stars and best streak" />
+</picture>
 
 [Portfolio](https://parkjinsu.com) &nbsp; / &nbsp; [Resume](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -98,7 +106,7 @@ Excellence Award, Software Capstone Design Competition.
 
 [Review workbench](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/components/job-space/segment-review-v2.tsx) · [Timeline controls](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/lib/editor-timeline.ts) · [Project details](https://parkjinsu.com/portfolio.html#vispresso)
 
-<sub>The pixel scenes are drawn for this page from each project’s interface. The ReelTime screens are screenshots from the app. The source links show the implementation.</sub>
+<sub>The pixel scenes are drawn for this page from each project’s interface, and a GitHub Action in this repository redraws the room and the numbers a few times a day. The ReelTime screens are screenshots from the app. The source links show the implementation.</sub>
 
 ## Tools I use
 
@@ -114,6 +122,11 @@ From August to October 2026, I studied machine learning fundamentals, LLMs, and 
 I'm a Jeonbuk National University student, currently on leave.
 
 </details>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/activity-light.svg" />
+  <img src="./assets/pixel/activity-dark.svg" width="100%" alt="The last 26 weeks of contributions, the current and best streak, and this year's total" />
+</picture>
 
 ---
 

@@ -2,12 +2,20 @@
 
 <a href="https://parkjinsu.com"><picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="픽셀로 그린 박진수의 방. 선반에 프로젝트마다 하나씩 티켓, 트랙패드, 돼지 판사, 음성 파형, 영상 클립이 놓여 있고, 아래에는 영화 포스터, 회색 고양이, 그리고 모니터·트랙패드·아이폰이 놓인 책상이 있습니다." />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="픽셀로 그린 박진수의 방. 모니터에는 최근 커밋이 흐르고, 창밖은 지금 서울 날씨입니다. 선반에는 프로젝트마다 물건이 하나씩 놓여 있고, 영화 포스터 옆에 회색 고양이가 앉아 있습니다." />
 </picture></a>
 
-<br/>
+<sub>모니터에는 최근 공개 커밋이 흐르고, 창밖은 지금 서울 날씨입니다. 책상의 책은 제가 많이 쓰는 언어이고, 선반에는 아래 프로젝트마다 물건이 하나씩 놓여 있습니다.</sub>
 
-안녕하세요. 웹 서비스와 아이폰·맥 앱을 만드는 박진수입니다. 최근에는 App Store에 낸 집중 앱, 트랙패드 앱 런처, 말하기 코칭, 영상 편집 결과를 검수하는 화면을 만들었습니다.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/about-light.svg" />
+  <img src="./assets/pixel/about-dark.svg" width="100%" alt="박진수 소개: 웹 서비스와 아이폰·맥 앱을 만듭니다" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/stats-light.svg" />
+  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="올해 커밋, 풀 리퀘스트, 스타, 최장 연속 기록" />
+</picture>
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -98,7 +106,7 @@ SW캡스톤디자인 경진대회 우수상.
 
 [검수 화면](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/components/job-space/segment-review-v2.tsx) · [타임라인 조작](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/lib/editor-timeline.ts) · [상세 보기](https://parkjinsu.com/portfolio.html#vispresso)
 
-<sub>픽셀 그림은 각 프로젝트의 화면을 바탕으로 이 페이지용으로 그렸습니다. ReelTime 화면은 실제 앱 화면입니다. 구현은 코드 링크에서 확인할 수 있습니다.</sub>
+<sub>픽셀 그림은 각 프로젝트의 화면을 바탕으로 이 페이지용으로 그렸고, 방과 숫자는 이 저장소의 GitHub Action이 하루 몇 번 다시 그립니다. ReelTime 화면은 실제 앱 화면입니다. 구현은 코드 링크에서 확인할 수 있습니다.</sub>
 
 ## 사용하는 기술
 
@@ -114,6 +122,11 @@ AI API와 배포: OpenAI, Gemini, Amazon Bedrock, EC2, S3, Docker
 전북대학교 학생이며 현재는 휴학 중입니다.
 
 </details>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/activity-light.svg" />
+  <img src="./assets/pixel/activity-dark.svg" width="100%" alt="최근 26주 기여 기록, 현재·최장 연속 기록, 올해 합계" />
+</picture>
 
 ---
 
