@@ -1,8 +1,8 @@
 <p align="right"><strong>English</strong> &nbsp; / &nbsp; <a href="./README.ko.md">한국어</a></p>
 
 <a href="https://parkjinsu.com"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=dark&v=2026-11-11" width="100%" alt="Jinsu Park's pixel studio: a desk, a monitor scrolling recent commits, a window, a bookshelf and a cat." />
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="Jinsu Park's pixel studio: a desk, a monitor scrolling recent commits, a window, a bookshelf and a cat." />
 </picture></a>
 
 <sub>The window shows the weather in South Korea right now. The monitor scrolls my latest commits, and the shelf holds a book for each language I write.</sub>
