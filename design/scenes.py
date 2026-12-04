@@ -392,12 +392,12 @@ def stats(p, d):
     c.rect(0, 0, W, HH, p['wall'])
     fg = p['cream'] if p['wall'] == '#232a3b' else p['ink']
     items = [('COMMITS', str(d.get('commits_year', 0))), ('PULL REQ', str(d.get('prs', 0))),
-             ('STARS', str(d.get('stars', 0))), ('STREAK', f"{d.get('best_streak', 0)}D")]
+             ('REPOS', str(d.get('repos', 0))), ('CONTRIBS', str(d.get('year_total', 0)))]
     for i, (k, v) in enumerate(items):
         x = 2 + i*54
         c.rect(x, 2, 52, HH-4, p['wall2']); c.rect(x, 2, 52, 1, p['line']); c.rect(x, HH-3, 52, 1, p['line'])
         c.text(x+4, 5, v, fg, 2); c.text(x+4, 21, k, p['metal'])
-    return c, f"Commits this year {items[0][1]}, pull requests {items[1][1]}, stars {items[2][1]}, best streak {d.get('best_streak', 0)} days", '', ''
+    return c, f"Commits this year {items[0][1]}, pull requests {items[1][1]}, public repositories {items[2][1]}, contributions this year {items[3][1]}", '', ''
 
 def activity(p, d):
     HH = 62; c = Canvas(W, HH)

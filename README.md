@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/stats-light.svg" />
-  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="Commits this year, pull requests, stars and best streak" />
+  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="Commits this year, pull requests, public repositories and contributions this year" />
 </picture>
 
 [Portfolio](https://parkjinsu.com) &nbsp; / &nbsp; [Resume](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)

@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/stats-light.svg" />
-  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="올해 커밋, 풀 리퀘스트, 스타, 최장 연속 기록" />
+  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="올해 커밋, 풀 리퀘스트, 공개 저장소, 올해 기여 수" />
 </picture>
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
