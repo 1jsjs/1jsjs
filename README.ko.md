@@ -8,11 +8,25 @@
 
 <br/>
 
-안녕하세요. 웹 서비스와 macOS 앱을 만드는 박진수입니다. 최근에는 트랙패드 앱 런처, 말하기 코칭, 영상 편집 결과를 검수하는 화면을 만들었습니다.
+안녕하세요. 웹 서비스와 아이폰·맥 앱을 만드는 박진수입니다. 최근에는 App Store에 낸 집중 앱, 트랙패드 앱 런처, 말하기 코칭, 영상 편집 결과를 검수하는 화면을 만들었습니다.
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
 [Apple의 coremltools에 보낸 수정도 병합됐습니다.](https://github.com/apple/coremltools/pull/2736) `layer_norm`의 beta shape 검증 버그를 고치고 회귀 테스트를 수정했습니다.
+
+## ReelTime
+
+<a href="https://apps.apple.com/kr/app/id6827067507"><img src="./assets/cutaway/reeltime.png" width="100%" alt="ReelTime 화면 다섯 장. 포스터가 걸린 로비, 좌석 선택, 찢는 선이 그어진 티켓, 상영 중 남은 시간, 티켓북." /></a>
+
+영화를 고르면 그 영화의 상영시간이 집중 시간이 됩니다. 좌석을 고르고 티켓을 찢으면, 열어 두기로 한 앱 말고는 엔딩 크레딧까지 스크린 타임으로 잠깁니다.
+
+혼자 설계하고 개발해 출시한 아이폰 앱입니다. 2026년 11월부터 App Store에 올라가 있습니다.
+
+상영시간은 한국영상자료원(KMDb) 자료를 씁니다. 남은 시간은 잠금 화면, 다이내믹 아일랜드, 스탠바이에 표시됩니다. 계정이 없고 기록은 아이폰에만 남습니다.
+
+`Swift` `SwiftUI` `스크린 타임 API` `라이브 액티비티`
+
+[App Store](https://apps.apple.com/kr/app/id6827067507) &nbsp; 코드는 비공개입니다.
 
 ## 썸스탭
 
@@ -68,7 +82,7 @@ SW캡스톤디자인 경진대회 우수상.
 
 [검수 화면](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/components/job-space/segment-review-v2.tsx) · [타임라인 조작](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/lib/editor-timeline.ts) · [상세 보기](https://parkjinsu.com/portfolio.html#vispresso)
 
-<sub>이미지는 각 프로젝트의 화면과 기능을 바탕으로 만든 소개 그림입니다. 실제 구현은 연결된 코드에서 확인할 수 있습니다.</sub>
+<sub>ReelTime 이미지는 실제 앱 화면입니다. 나머지 이미지는 각 프로젝트의 화면과 기능을 바탕으로 만든 소개 그림입니다. 실제 구현은 연결된 코드에서 확인할 수 있습니다.</sub>
 
 ## 사용하는 기술
 

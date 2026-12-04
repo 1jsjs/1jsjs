@@ -6,6 +6,7 @@ The selected direction is **Cutaway**: show the interaction and the part Jinsu i
 
 - `assets/hero-{light,dark}.svg` and the corresponding `-ko.svg` headers contain exact, outlined English/Korean typography.
 - `assets/cutaway/{thumbstap,sobi,speakup,vispresso}.png` are project-specific editorial illustrations generated with the built-in image generation tool. They are not screenshots or claimed product outputs.
+- `assets/cutaway/reeltime.png` is different: it is a composite of five real ReelTime screenshots (the raw App Store captures) on the app's ink background, with no generated imagery.
 - The final project illustrations are language-neutral apart from the product identifier SpeakUp and the file-format name MP4. Descriptions, role statements, alt text, and implementation links are localized in native Markdown.
 - No runtime rendering service, workflow token, font request, tracking graphic, or scheduled regeneration is required.
 
