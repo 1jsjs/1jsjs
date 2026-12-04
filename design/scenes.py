@@ -1,5 +1,5 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from px import Canvas
+from px import Canvas, FONT
 PAL = {
  'dark': dict(wall='#232a3b', wall2='#1f2535', floor='#2b2118', floor2='#33261f', cream='#f4e9d4', ink='#11151d',
               frame='#3b4252', screen='#0b0e14', seat='#943119', seat2='#6e2412', wood='#563a27', wood2='#6b4a32',
@@ -48,7 +48,8 @@ def reeltime(p):
     c, _ = base(p, 'REELTIME')
     sx, sy, sw, sh = 124, 7, 88, 32
     monitor(c, p, sx, sy, sw, sh)
-    t = '1:24:55'; c.text(sx+(sw-Canvas.text_w(t, 2))//2, sy+7, t, '#f4e9d4', 2)
+    t = '1:24:55'; tx0 = sx+(sw-Canvas.text_w(t, 2))//2
+    c.text(tx0, sy+7, '1:  :  ', '#f4e9d4', 2)                         # the four moving digits are drawn in the overlay
     bx, by = sx+10, sy+25
     c.rect(bx, by, sw-20, 4, '#30363d')
     for i in range(0, 30, 3): c.rect(bx+1+i, by+1, 2, 2, '#f4e9d4')
@@ -64,9 +65,22 @@ def reeltime(p):
         c.rect(x+1, 48, 10, 1, edge); c.rect(x, 49, 12, 11, body)
         c.rect(x, 59, 12, 2, edge); c.rect(x-1, 54, 1, 7, edge); c.rect(x+12, 54, 1, 7, edge)
     ov = R(sx+3, sy+3, 2, 2, '#0b0e14', 'style="opacity:0;animation:blink 2s steps(1) infinite"')
+    # the countdown really counts: 1:24:55 down to 1:15:00, then it starts over
+    def digit(pos, ch, style):
+        g = ''.join(R(tx0+pos*12+i*2, sy+7+j*2, 2, 2, '#f4e9d4') for j, row in enumerate(FONT[ch]) for i, b in enumerate(row) if b == '1')
+        return f'<g style="{style}">{g}</g>'
+    def wheel(pos, seq, period, lead):
+        n = len(seq); step = period/n
+        return ''.join(digit(pos, ch, f"opacity:{1 if k == 0 else 0};animation:d{n} {period}s linear {k*step-lead:g}s infinite") for k, ch in enumerate(seq))
+    ov += wheel(6, '5432109876', 10, 0)        # seconds
+    ov += wheel(5, '543210', 60, 4)            # tens of seconds: 55 -> 49 after six seconds
+    ov += wheel(3, '4321098765', 600, 4)       # minutes
+    ov += digit(2, '2', 'animation:m2 600s linear infinite') + digit(2, '1', 'opacity:0;animation:m1 600s linear infinite')
+    count_css = ('@keyframes d10{0%,9.99%{opacity:1}10%,100%{opacity:0}}@keyframes d6{0%,16.66%{opacity:1}16.67%,100%{opacity:0}}'
+                 '@keyframes m2{0%,49.33%{opacity:1}49.34%,100%{opacity:0}}@keyframes m1{0%,49.33%{opacity:0}49.34%,100%{opacity:1}}')
     ov += R(76, 49, 12, 11, '#fff3b0', 'style="opacity:0;animation:pulse 3s ease-in-out infinite"')
     ov += ''.join(R(bx+31+i*3, by+1, 2, 2, '#f4e9d4', f'style="opacity:0;animation:pulse 6s steps(1) {i}s infinite"') for i in range(3))
-    return c, 'ReelTime: a cinema screen counting down a focus session, a torn ticket and a row of seats with one lit', ov, BLINK + PULSE
+    return c, 'ReelTime: a cinema screen counting down a focus session, a torn ticket and a row of seats with one lit', ov, BLINK + PULSE + count_css
 
 def thumbstap(p):
     c, _ = base(p, 'THUMBSTAP')
