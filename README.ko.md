@@ -1,21 +1,12 @@
 <p align="right"><a href="https://github.com/1jsjs">English</a> &nbsp; / &nbsp; <strong>한국어</strong></p>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="픽셀로 그린 박진수의 방. 모니터에는 최근 커밋이 흐르고, 창밖은 지금 서울 날씨입니다. 선반에는 프로젝트마다 물건이 하나씩 놓여 있고, 영화 포스터 옆에 회색 고양이가 앉아 있습니다." />
-</picture>
+<a href="https://parkjinsu.com"><img src="./assets/pixel/header.svg" width="100%" alt="픽셀로 그린 박진수의 방. 모니터에는 최근 커밋이 흐르고, 창밖은 지금 서울 날씨입니다. 선반에는 프로젝트마다 물건이 하나씩 놓여 있고, 영화 포스터 옆에 회색 고양이가 앉아 있습니다." /></a>
 
 <sub>모니터에는 최근 공개 커밋이 흐르고, 창밖은 지금 서울 날씨입니다. 책상의 책은 제가 많이 쓰는 언어이고, 선반에는 아래 프로젝트마다 물건이 하나씩 놓여 있습니다.</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/about-light.svg" />
-  <img src="./assets/pixel/about-dark.svg" width="100%" alt="박진수 소개: 웹 서비스와 아이폰·맥 앱을 만듭니다" />
-</picture>
+<img src="./assets/pixel/about.svg" width="100%" alt="박진수 소개: 웹 서비스와 아이폰·맥 앱을 만듭니다" />
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/stats-light.svg" />
-  <img src="./assets/pixel/stats-dark.svg" width="100%" alt="올해 커밋, 풀 리퀘스트, 공개 저장소, 올해 기여 수" />
-</picture>
+<img src="./assets/pixel/stats.svg" width="100%" alt="올해 커밋, 풀 리퀘스트, 공개 저장소, 올해 기여 수" />
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -23,10 +14,7 @@
 
 ## ReelTime
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/reeltime-light.svg" />
-  <img src="./assets/pixel/reeltime-dark.svg" width="100%" alt="ReelTime 픽셀 그림. 남은 집중 시간이 흐르는 스크린, 찢는 선이 있는 티켓, 한 자리만 불 켜진 좌석 줄" />
-</picture>
+<a href="https://apps.apple.com/kr/app/id6827067507"><img src="./assets/pixel/reeltime.svg" width="100%" alt="ReelTime 픽셀 그림. 남은 집중 시간이 흐르는 스크린, 찢는 선이 있는 티켓, 한 자리만 불 켜진 좌석 줄" /></a>
 
 영화를 고르면 그 영화의 상영시간이 집중 시간이 됩니다. 좌석을 고르고 티켓을 찢으면, 열어 두기로 한 앱 말고는 엔딩 크레딧까지 스크린 타임으로 잠깁니다.
 
@@ -42,10 +30,7 @@
 
 ## 썸스탭
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/thumbstap-light.svg" />
-  <img src="./assets/pixel/thumbstap-dark.svg" width="100%" alt="썸스탭 픽셀 그림. 트랙패드에 닿은 엄지 자국이 앱 목록을 엽니다" />
-</picture>
+<a href="https://github.com/1jsjs/thumbstap"><img src="./assets/pixel/thumbstap.svg" width="100%" alt="썸스탭 픽셀 그림. 트랙패드에 닿은 엄지 자국이 앱 목록을 엽니다" /></a>
 
 트랙패드를 엄지로 두 번 탭하면 앱 목록이 열립니다. 혼자 설계하고 개발해 공개한 macOS 앱입니다.
 
@@ -57,10 +42,7 @@
 
 ## 소비 재판소
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/sobi-light.svg" />
-  <img src="./assets/pixel/sobi-dark.svg" width="100%" alt="소비 재판소 픽셀 그림. 판사석의 돼지 판사와 의사봉, 영수증, 도장 찍힌 판결문" />
-</picture>
+<a href="https://github.com/1jsjs/sobi-tribunal"><img src="./assets/pixel/sobi.svg" width="100%" alt="소비 재판소 픽셀 그림. 판사석의 돼지 판사와 의사봉, 영수증, 도장 찍힌 판결문" /></a>
 
 돼지 판사가 내 소비를 심문합니다. 소비 사진을 올리고 질문에 답하면, 판결을 통해 소비 습관을 돌아볼 수 있습니다.
 
@@ -74,10 +56,7 @@
 
 ## 스픽업
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/speakup-light.svg" />
-  <img src="./assets/pixel/speakup-dark.svg" width="100%" alt="스픽업 픽셀 그림. 한 구간이 표시된 음성 파형이 코칭 메모와 다시 보기 화면으로 이어집니다" />
-</picture>
+<a href="https://github.com/eecczz/speech-coach"><img src="./assets/pixel/speakup.svg" width="100%" alt="스픽업 픽셀 그림. 한 구간이 표시된 음성 파형이 코칭 메모와 다시 보기 화면으로 이어집니다" /></a>
 
 피드백을 받은 장면을 녹화 영상에서 다시 확인할 수 있는 말하기 코칭 서비스입니다.
 
@@ -91,10 +70,7 @@ JBNU AI·SW 경진대회 SW부문 동상.
 
 ## 비스프레소
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/vispresso-light.svg" />
-  <img src="./assets/pixel/vispresso-dark.svg" width="100%" alt="비스프레소 픽셀 그림. 원본 미리 보기 아래에 선택한 구간과 시작·끝 손잡이, 재생 위치가 있는 타임라인" />
-</picture>
+<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><img src="./assets/pixel/vispresso.svg" width="100%" alt="비스프레소 픽셀 그림. 원본 미리 보기 아래에 선택한 구간과 시작·끝 손잡이, 재생 위치가 있는 타임라인" /></a>
 
 전주MBC 산학 프로젝트로 만든 영상 편집 도구입니다. AI가 추천한 구간을 편집자가 확인하고 조정할 수 있습니다.
 
@@ -123,10 +99,7 @@ AI API와 배포: OpenAI, Gemini, Amazon Bedrock, EC2, S3, Docker
 
 </details>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/activity-light.svg" />
-  <img src="./assets/pixel/activity-dark.svg" width="100%" alt="최근 26주 기여 기록, 현재·최장 연속 기록, 올해 합계" />
-</picture>
+<img src="./assets/pixel/activity.svg" width="100%" alt="최근 26주 기여 기록, 현재·최장 연속 기록, 올해 합계" />
 
 ---
 

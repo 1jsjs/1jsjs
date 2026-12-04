@@ -422,12 +422,26 @@ def activity(p, d):
     return c, (f"The last {len(weeks)} weeks of contributions. Current streak {d.get('streak', 0)} days, best {d.get('best_streak', 0)} days, "
                f"{d.get('year_total', 0)} contributions this year."), ov, PULSE
 
+def _inner(svg):
+    """Split a rendered SVG into its opening tag and its contents."""
+    k = svg.index('>') + 1
+    return svg[:k], svg[k:svg.rindex('</svg>')]
+
+def themed(dark_svg, light_svg):
+    """One file for both themes: the image itself follows prefers-color-scheme, so it can sit inside a link
+    (GitHub strips <picture> sources that are wrapped in <a>)."""
+    head, dark = _inner(dark_svg); _, light = _inner(light_svg)
+    for i in ('r', 'win', 'scr'):
+        light = light.replace(f'id="{i}"', f'id="{i}L"').replace(f'url(#{i})', f'url(#{i}L)')
+    css = '<style>.tl{display:none}@media (prefers-color-scheme: light){.td{display:none}.tl{display:inline}}</style>'
+    return f'{head}{css}<g class="td">{dark}</g><g class="tl">{light}</g></svg>'
+
 def render_all(out, d):
-    for name, fn in (('header', header), ('about', about), ('stats', stats), ('activity', activity)):
-        for m in ('dark', 'light'):
-            c, label, ov, css = fn(PAL[m], d)
-            open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(esc(label), overlay=ov, css=css))
-    for name, fn in (('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso)):
+    jobs = [(n, lambda p, f=f: f(p, d)) for n, f in (('header', header), ('about', about), ('stats', stats), ('activity', activity))]
+    jobs += [(n, f) for n, f in (('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso))]
+    for name, fn in jobs:
+        both = []
         for m in ('dark', 'light'):
             c, label, ov, css = fn(PAL[m])
-            open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(esc(label), overlay=ov, css=css))
+            both.append(c.svg(esc(label), overlay=ov, css=css))
+        open(os.path.join(out, f'{name}.svg'), 'w').write(themed(*both))

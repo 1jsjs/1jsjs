@@ -68,5 +68,6 @@ def weather():
 if __name__ == '__main__':
     d = github(); d['weather'] = weather()
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'pixel')
+    os.makedirs(out, exist_ok=True)
     scenes.render_all(out, d)
     print(json.dumps({k: v for k, v in d.items() if k != 'weeks'}, ensure_ascii=False, indent=1))
