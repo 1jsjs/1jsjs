@@ -2,7 +2,7 @@
 
 <a href="https://parkjinsu.com"><picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park. A shelf holds one object for each project: a ticket, a trackpad, a pig judge, a waveform and a video clip." />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park's room in pixels. A shelf holds one object for each project: a ticket, a trackpad, a pig judge, a waveform and a video clip. Below it are a film poster and a desk with a monitor, a trackpad and a phone." />
 </picture></a>
 
 <br/>

@@ -166,52 +166,82 @@ def vispresso(p):
     c.text(10, 30, 'IN 00:31', p['hint']); c.text(62, 30, 'OUT 00:58', p['hint'])
     return c, 'Vispresso: a source preview above a timeline with a selected clip, in and out handles and a playhead'
 
-def header(p):
-    """Profile header: nameplate over a shelf holding one object per project."""
-    HH = 96
-    c = Canvas(W, HH)
-    c.rect(0, 0, W, HH, p['wall'])
-    for x in range(0, W, 8): c.rect(x, 0, 1, HH, p['wall2'])
-    name = 'JINSU PARK'; tw = Canvas.text_w(name, 2)
-    nx = (W - tw)//2
-    c.rect(nx-7, 10, tw+14, 22, p['ink']); c.rect(nx-5, 12, tw+10, 18, p['cream'])
-    c.text(nx, 14, name, p['ink'], 2)
-    tag = 'WEB - IPHONE - MAC'
-    c.text((W - Canvas.text_w(tag))//2, 38, tag, p['hint'])
-    # shelf
-    sy = 76
-    c.rect(12, sy, 196, 3, p['wood2']); c.rect(12, sy+3, 196, 1, p['wood'])
-    for x in (24, 108, 192): c.rect(x, sy+4, 3, 5, p['wood'])
-    cx = [36, 73, 110, 147, 184]
-    # 1 ReelTime: a ticket
-    x = cx[0]-13; y = sy-16
+def shelf_objects(c, p, cx, sy):
+    """One object per project, standing on a shelf whose top is at sy."""
+    y = sy-16
+    x = cx[0]-13                                                        # ReelTime: a ticket
     c.rect(x, y, 26, 16, p['ink']); c.rect(x+1, y+1, 24, 14, PAPER)
     c.text(x+3, y+5, 'F6', INK2)
     for yy in range(y+1, y+15, 2): c.px(x+17, yy, RED)
     for i in range(3): c.rect(x+19+i*2, y+3, 1, 10, INK2)
-    # 2 Thumbstap: a trackpad with a thumb contact
-    x = cx[1]-13; y = sy-16
+    x = cx[1]-13                                                        # Thumbstap: a trackpad with a thumb contact
     c.rect(x, y, 26, 16, p['metal']); c.rect(x+1, y+1, 24, 13, p['metal2'])
     c.rect(x+9, y+5, 8, 1, p['frame']); c.rect(x+7, y+6, 12, 3, p['frame']); c.rect(x+9, y+9, 8, 1, p['frame'])
     c.rect(x+8, y+6, 10, 3, YEL)
-    # 3 Sobi Tribunal: the pig judge
-    x = cx[2]-12; y = sy-16
+    x = cx[2]-12                                                        # Sobi Tribunal: the pig judge
     c.sprite(x, y, PIG, {'P': '#f4a6b8', 'K': '#2b2118', 'S': '#e87f9a', 'D': '#943119', 'W': '#f5f0d8'}, 2)
-    # 4 SpeakUp: a waveform plaque
-    x = cx[3]-13; y = sy-16
+    x = cx[3]-13                                                        # SpeakUp: a waveform plaque
     c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 14, '#0b0e14')
     for i, h in enumerate([2, 4, 8, 5, 10, 12, 7, 9, 4, 6, 2]):
         c.rect(x+2+i*2, y+8-h//2, 1, h, '#f2cc60' if 3 <= i <= 6 else '#9198a1')
-    # 5 Vispresso: a clip between trim handles
-    x = cx[4]-13; y = sy-16
+    x = cx[4]-13                                                        # Vispresso: a clip between trim handles
     c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 6, '#3b5b8c'); c.rect(x+1, y+7, 24, 2, '#e8a65d'); c.rect(x+1, y+9, 24, 6, '#1f4068')
     c.rect(x+15, y+4, 4, 4, YEL)
     c.rect(x-1, y-1, 2, 18, RED); c.rect(x+25, y-1, 2, 18, RED)
+
+def header(p):
+    """Profile header: my room. Nameplate, a shelf with one object per project, a film poster, a window and the desk."""
+    HH = 112; dark = p['wall'] == '#232a3b'
+    c = Canvas(W, HH)
+    c.rect(0, 0, W, HH, p['wall'])
+    for x in range(0, W, 8): c.rect(x, 0, 1, HH, p['wall2'])
+    # nameplate and tagline, top left like the project cards
+    name = 'JINSU PARK'; tw = Canvas.text_w(name, 2)
+    c.rect(8, 6, tw+10, 20, p['ink']); c.rect(10, 8, tw+6, 16, p['cream'])
+    c.text(13, 9, name, p['ink'], 2)
+    c.text(10, 31, 'WEB - IPHONE - MAC', p['hint'])
+    # window, top right
+    wx, wy, ww, wh = 160, 8, 50, 36
+    c.rect(wx-2, wy-2, ww+4, wh+4, p['ink'])
+    c.rect(wx, wy, ww, wh, '#0b1a3a' if dark else '#a9d6f5')
+    if dark:
+        for sx, sy_ in ((6, 5), (17, 12), (30, 4), (41, 9), (11, 25), (36, 22), (45, 29), (24, 30)): c.px(wx+sx, wy+sy_, '#c9d1d9')
+        c.rect(wx+36, wy+12, 6, 6, '#f5f0d8'); c.rect(wx+38, wy+12, 4, 4, '#0b1a3a')        # crescent moon
+    else:
+        c.rect(wx+34, wy+6, 8, 8, '#f2cc60')                                              # sun
+        c.rect(wx+6, wy+18, 16, 4, '#ffffff'); c.rect(wx+10, wy+15, 9, 3, '#ffffff')      # cloud
+        c.rect(wx+28, wy+26, 14, 3, '#ffffff')
+    c.rect(wx+ww//2-1, wy, 2, wh, p['ink']); c.rect(wx, wy+wh//2-1, ww, 2, p['ink'])
+    c.rect(wx-4, wy+wh+2, ww+8, 2, p['wood2'])
+    # shelf with one object per project
+    sy = 66
+    cx = [22, 52, 82, 112, 142]
+    c.rect(6, sy, 152, 3, p['wood2']); c.rect(6, sy+3, 152, 1, p['wood'])
+    for x in (16, 80, 146): c.rect(x, sy+4, 3, 4, p['wood'])
+    shelf_objects(c, p, cx, sy)
     # floor
-    fy = 86
+    fy = 98
     c.rect(0, fy, W, HH-fy, p['floor']); c.rect(0, fy, W, 1, p['floor2'])
-    for x in range(0, W, 40): c.rect(x+6, fy+5, 30, 1, p['floor2'])
-    return c, "Jinsu Park: a nameplate over a shelf holding a ticket, a trackpad, a pig judge, a waveform and a video clip, one for each project"
+    for x in range(0, W, 40): c.rect(x+6, fy+6, 30, 1, p['floor2'])
+    # film poster leaning on the wall (the print from ReelTime's lobby)
+    c.rect(14, 74, 26, 24, p['ink']); c.rect(15, 75, 24, 22, '#2456b8')
+    c.text(18, 80, '132', '#f2cc60'); c.rect(18, 90, 14, 1, '#c9d1d9'); c.rect(18, 93, 9, 1, '#c9d1d9')
+    # desk
+    dx, dy = 92, 84
+    c.rect(dx, dy, 122, 3, p['wood2']); c.rect(dx+2, dy+3, 118, 2, p['wood'])
+    c.rect(dx+6, dy+5, 3, 9, p['wood']); c.rect(dx+113, dy+5, 3, 9, p['wood'])
+    # monitor with code
+    mx, my, mw, mh = 166, 56, 42, 22
+    c.rect(mx-2, my-2, mw+4, mh+4, p['frame']); c.rect(mx, my, mw, mh, '#0b0e14')
+    code = [(0, 14, '#b083f0'), (4, 20, '#c9d1d9'), (4, 12, '#7ee787'), (8, 22, '#c9d1d9'), (8, 9, '#f2cc60'), (4, 16, '#7ee787'), (0, 6, '#b083f0')]
+    for i, (ind, w, col) in enumerate(code): c.rect(mx+3+ind, my+3+i*3, w, 1, col)
+    c.rect(mx+18, my+mh+2, 6, 3, p['frame']); c.rect(mx+12, my+mh+5, 18, 1, p['frame'])
+    # trackpad, phone on a stand showing a countdown, mug
+    c.rect(142, dy-2, 18, 2, p['metal2']); c.rect(142, dy-1, 18, 1, p['metal'])
+    c.rect(124, dy-12, 9, 12, p['ink']); c.rect(125, dy-11, 7, 10, '#0b0e14')
+    c.rect(127, dy-9, 3, 1, '#f4e9d4'); c.rect(127, dy-7, 3, 1, '#f4e9d4'); c.rect(126, dy-3, 5, 1, RED)
+    c.rect(103, dy-8, 9, 8, p['ink']); c.rect(112, dy-6, 2, 4, p['ink']); c.rect(104, dy-7, 7, 7, '#f5f0d8'); c.rect(105, dy-6, 5, 1, '#6b4a32')
+    return c, "Jinsu Park's room: a nameplate, a shelf holding one object for each project, a film poster, a window and a desk with a monitor, a trackpad and a phone"
 
 if __name__ == '__main__':
     out = sys.argv[1]

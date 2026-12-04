@@ -6,7 +6,7 @@ The selected direction is **Cutaway**: show the interaction and the part Jinsu i
 
 The header and the project images are pixel scenes drawn for this page. Nothing on the profile is served by a third party.
 
-- `assets/pixel/header-{dark,light}.svg` is the header (220 x 96 grid): a nameplate over a shelf with one object per project.
+- `assets/pixel/header-{dark,light}.svg` is the header (220 x 112 grid): a room of my own layout with a nameplate, a shelf holding one object per project, a film poster, a window and the desk.
 - `assets/pixel/{reeltime,thumbstap,sobi,speakup,vispresso}-{dark,light}.svg` are hand-coded pixel scenes on a 220 x 70 grid (4 px units, 880 x 280). They share one wall, floor, cream nameplate and accent palette.
 - `design/px.py` is the small canvas and 5 x 7 bitmap font; `design/scenes.py` draws the header and the five scenes. Regenerate with `python3 design/scenes.py assets/pixel`.
 - The four generated cutaway illustrations are no longer shown on the profile. `assets/cutaway/reeltime.png` (real screenshots) still is, under the ReelTime text.
