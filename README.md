@@ -1,9 +1,6 @@
 <p align="right"><strong>English</strong> &nbsp; / &nbsp; <a href="./README.ko.md">한국어</a></p>
 
-<a href="https://parkjinsu.com"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park's room in pixels. The monitor scrolls recent commits, the window shows the weather in Seoul, the shelf holds one object for each project, and a gray cat sits by a film poster." />
-</picture></a>
+<a href="https://parkjinsu.com"><img src="./assets/pixel/header-dark.svg#gh-dark-mode-only" width="100%" alt="Jinsu Park's room in pixels. The monitor scrolls recent commits, the window shows the weather in Seoul, the shelf holds one object for each project, and a gray cat sits by a film poster." /></a><a href="https://parkjinsu.com"><img src="./assets/pixel/header-light.svg#gh-light-mode-only" width="100%" alt="Jinsu Park's room in pixels. The monitor scrolls recent commits, the window shows the weather in Seoul, the shelf holds one object for each project, and a gray cat sits by a film poster." /></a>
 
 <sub>The monitor scrolls my latest public commits and the window shows the weather in Seoul. The books on the desk are the languages I use most, and the shelf holds one object for each project below.</sub>
 
@@ -23,10 +20,7 @@ I also contributed a [merged fix to Apple’s coremltools](https://github.com/ap
 
 ## ReelTime
 
-<a href="https://apps.apple.com/app/id6827067507"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/reeltime-light.svg" />
-  <img src="./assets/pixel/reeltime-dark.svg" width="100%" alt="ReelTime pixel scene: a cinema screen counting down a focus session, a ticket with a tear line and a row of seats with one lit" />
-</picture></a>
+<a href="https://apps.apple.com/app/id6827067507"><img src="./assets/pixel/reeltime-dark.svg#gh-dark-mode-only" width="100%" alt="ReelTime pixel scene: a cinema screen counting down a focus session, a ticket with a tear line and a row of seats with one lit" /></a><a href="https://apps.apple.com/app/id6827067507"><img src="./assets/pixel/reeltime-light.svg#gh-light-mode-only" width="100%" alt="ReelTime pixel scene: a cinema screen counting down a focus session, a ticket with a tear line and a row of seats with one lit" /></a>
 
 Pick a film and its running time becomes your focus session. You choose a seat and tear your ticket, and Screen Time holds the apps you didn't keep open until the credits roll.
 
@@ -42,10 +36,7 @@ Running times come from the Korean Film Archive (KMDb). The countdown shows on t
 
 ## Thumbstap
 
-<a href="https://github.com/1jsjs/thumbstap"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/thumbstap-light.svg" />
-  <img src="./assets/pixel/thumbstap-dark.svg" width="100%" alt="Thumbstap pixel scene: a thumb contact on a trackpad opens a grid of apps" />
-</picture></a>
+<a href="https://github.com/1jsjs/thumbstap"><img src="./assets/pixel/thumbstap-dark.svg#gh-dark-mode-only" width="100%" alt="Thumbstap pixel scene: a thumb contact on a trackpad opens a grid of apps" /></a><a href="https://github.com/1jsjs/thumbstap"><img src="./assets/pixel/thumbstap-light.svg#gh-light-mode-only" width="100%" alt="Thumbstap pixel scene: a thumb contact on a trackpad opens a grid of apps" /></a>
 
 Double-tap your thumb on the trackpad to open an app grid. I designed, built, and released this macOS app on my own.
 
@@ -57,10 +48,7 @@ The gesture detector uses the shape of the touch contact to distinguish a thumb 
 
 ## Sobi Tribunal
 
-<a href="https://github.com/1jsjs/sobi-tribunal"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/sobi-light.svg" />
-  <img src="./assets/pixel/sobi-dark.svg" width="100%" alt="Sobi Tribunal pixel scene: a pig judge at the bench with a gavel, a receipt and a sealed verdict" />
-</picture></a>
+<a href="https://github.com/1jsjs/sobi-tribunal"><img src="./assets/pixel/sobi-dark.svg#gh-dark-mode-only" width="100%" alt="Sobi Tribunal pixel scene: a pig judge at the bench with a gavel, a receipt and a sealed verdict" /></a><a href="https://github.com/1jsjs/sobi-tribunal"><img src="./assets/pixel/sobi-light.svg#gh-light-mode-only" width="100%" alt="Sobi Tribunal pixel scene: a pig judge at the bench with a gavel, a receipt and a sealed verdict" /></a>
 
 A pig judge questions your purchases. You submit a photo, answer questions, and get a verdict to help you reflect on your spending.
 
@@ -74,10 +62,7 @@ Encouragement Award, Honam LLM Hackathon.
 
 ## SpeakUp
 
-<a href="https://github.com/eecczz/speech-coach"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/speakup-light.svg" />
-  <img src="./assets/pixel/speakup-dark.svg" width="100%" alt="SpeakUp pixel scene: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer" />
-</picture></a>
+<a href="https://github.com/eecczz/speech-coach"><img src="./assets/pixel/speakup-dark.svg#gh-dark-mode-only" width="100%" alt="SpeakUp pixel scene: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer" /></a><a href="https://github.com/eecczz/speech-coach"><img src="./assets/pixel/speakup-light.svg#gh-light-mode-only" width="100%" alt="SpeakUp pixel scene: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer" /></a>
 
 A speaking coach that connects feedback to the recording, so you can go back and hear the moment being discussed.
 
@@ -91,10 +76,7 @@ Bronze Award, JBNU AI & SW Competition, software division.
 
 ## Vispresso
 
-<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/vispresso-light.svg" />
-  <img src="./assets/pixel/vispresso-dark.svg" width="100%" alt="Vispresso pixel scene: a source preview above a timeline with a selected clip, in and out handles and a playhead" />
-</picture></a>
+<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><img src="./assets/pixel/vispresso-dark.svg#gh-dark-mode-only" width="100%" alt="Vispresso pixel scene: a source preview above a timeline with a selected clip, in and out handles and a playhead" /></a><a href="https://github.com/Me1e/jbnu_capstone_vispresso"><img src="./assets/pixel/vispresso-light.svg#gh-light-mode-only" width="100%" alt="Vispresso pixel scene: a source preview above a timeline with a selected clip, in and out handles and a playhead" /></a>
 
 A video-editing tool developed with Jeonju MBC. It lets an editor review and adjust AI-suggested clips.
 
