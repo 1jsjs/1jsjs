@@ -166,9 +166,56 @@ def vispresso(p):
     c.text(10, 30, 'IN 00:31', p['hint']); c.text(62, 30, 'OUT 00:58', p['hint'])
     return c, 'Vispresso: a source preview above a timeline with a selected clip, in and out handles and a playhead'
 
+def header(p):
+    """Profile header: nameplate over a shelf holding one object per project."""
+    HH = 96
+    c = Canvas(W, HH)
+    c.rect(0, 0, W, HH, p['wall'])
+    for x in range(0, W, 8): c.rect(x, 0, 1, HH, p['wall2'])
+    name = 'JINSU PARK'; tw = Canvas.text_w(name, 2)
+    nx = (W - tw)//2
+    c.rect(nx-7, 10, tw+14, 22, p['ink']); c.rect(nx-5, 12, tw+10, 18, p['cream'])
+    c.text(nx, 14, name, p['ink'], 2)
+    tag = 'WEB - IPHONE - MAC'
+    c.text((W - Canvas.text_w(tag))//2, 38, tag, p['hint'])
+    # shelf
+    sy = 76
+    c.rect(12, sy, 196, 3, p['wood2']); c.rect(12, sy+3, 196, 1, p['wood'])
+    for x in (24, 108, 192): c.rect(x, sy+4, 3, 5, p['wood'])
+    cx = [36, 73, 110, 147, 184]
+    # 1 ReelTime: a ticket
+    x = cx[0]-13; y = sy-16
+    c.rect(x, y, 26, 16, p['ink']); c.rect(x+1, y+1, 24, 14, PAPER)
+    c.text(x+3, y+5, 'F6', INK2)
+    for yy in range(y+1, y+15, 2): c.px(x+17, yy, RED)
+    for i in range(3): c.rect(x+19+i*2, y+3, 1, 10, INK2)
+    # 2 Thumbstap: a trackpad with a thumb contact
+    x = cx[1]-13; y = sy-16
+    c.rect(x, y, 26, 16, p['metal']); c.rect(x+1, y+1, 24, 13, p['metal2'])
+    c.rect(x+9, y+5, 8, 1, p['frame']); c.rect(x+7, y+6, 12, 3, p['frame']); c.rect(x+9, y+9, 8, 1, p['frame'])
+    c.rect(x+8, y+6, 10, 3, YEL)
+    # 3 Sobi Tribunal: the pig judge
+    x = cx[2]-12; y = sy-16
+    c.sprite(x, y, PIG, {'P': '#f4a6b8', 'K': '#2b2118', 'S': '#e87f9a', 'D': '#943119', 'W': '#f5f0d8'}, 2)
+    # 4 SpeakUp: a waveform plaque
+    x = cx[3]-13; y = sy-16
+    c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 14, '#0b0e14')
+    for i, h in enumerate([2, 4, 8, 5, 10, 12, 7, 9, 4, 6, 2]):
+        c.rect(x+2+i*2, y+8-h//2, 1, h, '#f2cc60' if 3 <= i <= 6 else '#9198a1')
+    # 5 Vispresso: a clip between trim handles
+    x = cx[4]-13; y = sy-16
+    c.rect(x, y, 26, 16, p['frame']); c.rect(x+1, y+1, 24, 6, '#3b5b8c'); c.rect(x+1, y+7, 24, 2, '#e8a65d'); c.rect(x+1, y+9, 24, 6, '#1f4068')
+    c.rect(x+15, y+4, 4, 4, YEL)
+    c.rect(x-1, y-1, 2, 18, RED); c.rect(x+25, y-1, 2, 18, RED)
+    # floor
+    fy = 86
+    c.rect(0, fy, W, HH-fy, p['floor']); c.rect(0, fy, W, 1, p['floor2'])
+    for x in range(0, W, 40): c.rect(x+6, fy+5, 30, 1, p['floor2'])
+    return c, "Jinsu Park: a nameplate over a shelf holding a ticket, a trackpad, a pig judge, a waveform and a video clip, one for each project"
+
 if __name__ == '__main__':
     out = sys.argv[1]
-    for name, fn in (('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso)):
+    for name, fn in (('header', header), ('reeltime', reeltime), ('thumbstap', thumbstap), ('sobi', sobi), ('speakup', speakup), ('vispresso', vispresso)):
         for m in ('dark', 'light'):
             c, label = fn(PAL[m])
             open(os.path.join(out, f'{name}-{m}.svg'), 'w').write(c.svg(label))

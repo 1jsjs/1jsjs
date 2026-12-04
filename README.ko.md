@@ -1,21 +1,13 @@
 <p align="right"><a href="https://github.com/1jsjs">English</a> &nbsp; / &nbsp; <strong>한국어</strong></p>
 
 <a href="https://parkjinsu.com"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="박진수의 픽셀 작업실. 책상, 최근 커밋이 흐르는 모니터, 창문, 책장, 고양이가 있습니다." />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="박진수. 선반에 프로젝트마다 하나씩, 티켓·트랙패드·돼지 판사·음성 파형·영상 클립이 놓여 있습니다." />
 </picture></a>
 
-<sub>창밖은 지금 한국 날씨입니다. 모니터에는 최근 커밋이 흐르고, 책장에는 제가 쓰는 언어마다 책이 한 권씩 꽂혀 있습니다.</sub>
+<br/>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="박진수 소개: 웹 서비스와 아이폰·맥 앱을 만듭니다" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="커밋, 풀 리퀘스트, 스타, 최장 연속 기록" />
-</picture>
+안녕하세요. 웹 서비스와 아이폰·맥 앱을 만드는 박진수입니다. 최근에는 App Store에 낸 집중 앱, 트랙패드 앱 런처, 말하기 코칭, 영상 편집 결과를 검수하는 화면을 만들었습니다.
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -123,15 +115,8 @@ AI API와 배포: OpenAI, Gemini, Amazon Bedrock, EC2, S3, Docker
 
 </details>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="최근 26주 기여 기록과 연속 기록, 올해 합계" />
-</picture>
-
 ---
 
 AI 서비스 개발이나 풀스택 인턴 자리를 찾고 있습니다.
 
 [연락하기](mailto:jinsu.build@gmail.com) &nbsp; / &nbsp; [이력서 보기](https://parkjinsu.com/resume.html)
-
-<sub>작업실, 소개 카드, 숫자 띠, 활동 기록은 <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=1jsjs">GitSkins</a>의 Pixel Studio입니다.</sub>

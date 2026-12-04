@@ -1,21 +1,13 @@
 <p align="right"><strong>English</strong> &nbsp; / &nbsp; <a href="./README.ko.md">한국어</a></p>
 
 <a href="https://parkjinsu.com"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="Jinsu Park's pixel studio: a desk, a monitor scrolling recent commits, a window, a bookshelf and a cat." />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="Jinsu Park. A shelf holds one object for each project: a ticket, a trackpad, a pig judge, a waveform and a video clip." />
 </picture></a>
 
-<sub>The window shows the weather in South Korea right now. The monitor scrolls my latest commits, and the shelf holds a book for each language I write.</sub>
+<br/>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="About Jinsu Park: web apps and apps for iPhone and Mac" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="Commits, pull requests, stars and best streak" />
-</picture>
+Hi, I'm Jinsu. I build web apps and apps for iPhone and Mac. My recent work includes a focus app on the App Store, a trackpad launcher, speech coaching, and interfaces for reviewing video edits.
 
 [Portfolio](https://parkjinsu.com) &nbsp; / &nbsp; [Resume](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -123,15 +115,8 @@ I'm a Jeonbuk National University student, currently on leave.
 
 </details>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=light&v=2026-12-04" />
-  <img src="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
-</picture>
-
 ---
 
 I'm looking for an internship in AI application development or full-stack engineering.
 
 [Email me](mailto:jinsu.build@gmail.com) &nbsp; / &nbsp; [View résumé](https://parkjinsu.com/resume.html)
-
-<sub>The room, the About card, the stats and the activity log are Pixel Studio, made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=1jsjs">GitSkins</a>.</sub>
