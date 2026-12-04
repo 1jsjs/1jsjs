@@ -1,10 +1,11 @@
 <p align="right"><a href="https://github.com/1jsjs">English</a> &nbsp; / &nbsp; <strong>한국어</strong></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark-ko.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light-ko.svg" />
-  <img src="./assets/hero-light-ko.svg" width="100%" alt="박진수. 웹 서비스와 macOS 앱을 만듭니다." />
-</picture>
+<a href="https://parkjinsu.com"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/pixel-room?username=1jsjs&mode=dark&v=2026-11-11" width="100%" alt="박진수의 픽셀 작업실. 책상, 최근 커밋이 흐르는 모니터, 창문, 책장, 고양이가 있습니다." />
+</picture></a>
+
+<sub>창밖은 지금 한국 날씨입니다. 모니터에는 최근 커밋이 흐르고, 책장에는 제가 쓰는 언어마다 책이 한 권씩 꽂혀 있습니다.</sub>
 
 <br/>
 
