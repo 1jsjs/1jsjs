@@ -7,9 +7,15 @@
 
 <sub>The window shows the weather in South Korea right now. The monitor scrolls my latest commits, and the shelf holds a book for each language I write.</sub>
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="About Jinsu Park: web apps and apps for iPhone and Mac" />
+</picture>
 
-Hi, I'm Jinsu. I build web apps and apps for iPhone and Mac. My recent work includes a focus app on the App Store, a trackpad launcher, speech coaching, and interfaces for reviewing video edits.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="Commits, pull requests, stars and best streak" />
+</picture>
 
 [Portfolio](https://parkjinsu.com) &nbsp; / &nbsp; [Resume](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -17,7 +23,10 @@ I also contributed a [merged fix to Apple’s coremltools](https://github.com/ap
 
 ## ReelTime
 
-<a href="https://apps.apple.com/app/id6827067507"><img src="./assets/cutaway/reeltime.png" width="100%" alt="Five ReelTime screens: the lobby with a film print, the seat map, a ticket with a tear line, the countdown during a screening, and the ticket book." /></a>
+<a href="https://apps.apple.com/app/id6827067507"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/reeltime-light.svg" />
+  <img src="./assets/pixel/reeltime-dark.svg" width="100%" alt="ReelTime pixel scene: a cinema screen counting down a focus session, a ticket with a tear line and a row of seats with one lit" />
+</picture></a>
 
 Pick a film and its running time becomes your focus session. You choose a seat and tear your ticket, and Screen Time holds the apps you didn't keep open until the credits roll.
 
@@ -29,9 +38,14 @@ Running times come from the Korean Film Archive (KMDb). The countdown shows on t
 
 [App Store](https://apps.apple.com/app/id6827067507) &nbsp; The source is private.
 
+<a href="https://apps.apple.com/app/id6827067507"><img src="./assets/cutaway/reeltime.png" width="100%" alt="Five ReelTime screens: the lobby with a film print, the seat map, a ticket with a tear line, the countdown during a session and the ticket book" /></a>
+
 ## Thumbstap
 
-<a href="https://github.com/1jsjs/thumbstap"><img src="./assets/cutaway/thumbstap.png" width="100%" alt="Thumbstap illustration: an elliptical thumb contact connects a trackpad to gesture calibration and a frosted app grid." /></a>
+<a href="https://github.com/1jsjs/thumbstap"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/thumbstap-light.svg" />
+  <img src="./assets/pixel/thumbstap-dark.svg" width="100%" alt="Thumbstap pixel scene: a thumb contact on a trackpad opens a grid of apps" />
+</picture></a>
 
 Double-tap your thumb on the trackpad to open an app grid. I designed, built, and released this macOS app on my own.
 
@@ -43,7 +57,10 @@ The gesture detector uses the shape of the touch contact to distinguish a thumb 
 
 ## Sobi Tribunal
 
-<a href="https://github.com/1jsjs/sobi-tribunal"><img src="./assets/cutaway/sobi.png" width="100%" alt="Sobi Tribunal illustration: its pig judge and courtroom connect purchase evidence, questions, verdict rules, and an explanation." /></a>
+<a href="https://github.com/1jsjs/sobi-tribunal"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/sobi-light.svg" />
+  <img src="./assets/pixel/sobi-dark.svg" width="100%" alt="Sobi Tribunal pixel scene: a pig judge at the bench with a gavel, a receipt and a sealed verdict" />
+</picture></a>
 
 A pig judge questions your purchases. You submit a photo, answer questions, and get a verdict to help you reflect on your spending.
 
@@ -57,7 +74,10 @@ Encouragement Award, Honam LLM Hackathon.
 
 ## SpeakUp
 
-<a href="https://github.com/eecczz/speech-coach"><img src="./assets/cutaway/speakup.png" width="100%" alt="SpeakUp illustration: speech and transcript segments connect to coaching feedback, a replay viewer, and MP4 export." /></a>
+<a href="https://github.com/eecczz/speech-coach"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/speakup-light.svg" />
+  <img src="./assets/pixel/speakup-dark.svg" width="100%" alt="SpeakUp pixel scene: a speech waveform with one stretch marked, linked to a coaching note and a replay viewer" />
+</picture></a>
 
 A speaking coach that connects feedback to the recording, so you can go back and hear the moment being discussed.
 
@@ -71,7 +91,10 @@ Bronze Award, JBNU AI & SW Competition, software division.
 
 ## Vispresso
 
-<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><img src="./assets/cutaway/vispresso.png" width="100%" alt="Vispresso illustration: the source preview, selected clip, and trim timeline are separated into aligned interface layers." /></a>
+<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/vispresso-light.svg" />
+  <img src="./assets/pixel/vispresso-dark.svg" width="100%" alt="Vispresso pixel scene: a source preview above a timeline with a selected clip, in and out handles and a playhead" />
+</picture></a>
 
 A video-editing tool developed with Jeonju MBC. It lets an editor review and adjust AI-suggested clips.
 
@@ -83,7 +106,7 @@ Excellence Award, Software Capstone Design Competition.
 
 [Review workbench](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/components/job-space/segment-review-v2.tsx) · [Timeline controls](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/lib/editor-timeline.ts) · [Project details](https://parkjinsu.com/portfolio.html#vispresso)
 
-<sub>The ReelTime image is made of screenshots from the app. The other images are illustrations based on the projects’ interfaces and features. The source links show the implementation.</sub>
+<sub>The pixel scenes are drawn for this page from each project’s interface. The ReelTime screens are screenshots from the app. The source links show the implementation.</sub>
 
 ## Tools I use
 
@@ -100,8 +123,15 @@ I'm a Jeonbuk National University student, currently on leave.
 
 </details>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
+</picture>
+
 ---
 
 I'm looking for an internship in AI application development or full-stack engineering.
 
 [Email me](mailto:jinsu.build@gmail.com) &nbsp; / &nbsp; [View résumé](https://parkjinsu.com/resume.html)
+
+<sub>The room, the About card, the stats and the activity log are Pixel Studio, made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=1jsjs">GitSkins</a>.</sub>

@@ -7,9 +7,15 @@
 
 <sub>창밖은 지금 한국 날씨입니다. 모니터에는 최근 커밋이 흐르고, 책장에는 제가 쓰는 언어마다 책이 한 권씩 꽂혀 있습니다.</sub>
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/studio-about?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="박진수 소개: 웹 서비스와 아이폰·맥 앱을 만듭니다" />
+</picture>
 
-안녕하세요. 웹 서비스와 아이폰·맥 앱을 만드는 박진수입니다. 최근에는 App Store에 낸 집중 앱, 트랙패드 앱 런처, 말하기 코칭, 영상 편집 결과를 검수하는 화면을 만들었습니다.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/pixel-hud?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="커밋, 풀 리퀘스트, 스타, 최장 연속 기록" />
+</picture>
 
 [포트폴리오](https://parkjinsu.com) &nbsp; / &nbsp; [이력서](https://parkjinsu.com/resume.html) &nbsp; / &nbsp; [jinsu.build@gmail.com](mailto:jinsu.build@gmail.com)
 
@@ -17,7 +23,10 @@
 
 ## ReelTime
 
-<a href="https://apps.apple.com/kr/app/id6827067507"><img src="./assets/cutaway/reeltime.png" width="100%" alt="ReelTime 화면 다섯 장. 포스터가 걸린 로비, 좌석 선택, 찢는 선이 그어진 티켓, 상영 중 남은 시간, 티켓북." /></a>
+<a href="https://apps.apple.com/kr/app/id6827067507"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/reeltime-light.svg" />
+  <img src="./assets/pixel/reeltime-dark.svg" width="100%" alt="ReelTime 픽셀 그림. 남은 집중 시간이 흐르는 스크린, 찢는 선이 있는 티켓, 한 자리만 불 켜진 좌석 줄" />
+</picture></a>
 
 영화를 고르면 그 영화의 상영시간이 집중 시간이 됩니다. 좌석을 고르고 티켓을 찢으면, 열어 두기로 한 앱 말고는 엔딩 크레딧까지 스크린 타임으로 잠깁니다.
 
@@ -29,9 +38,14 @@
 
 [App Store](https://apps.apple.com/kr/app/id6827067507) &nbsp; 코드는 비공개입니다.
 
+<a href="https://apps.apple.com/kr/app/id6827067507"><img src="./assets/cutaway/reeltime.png" width="100%" alt="ReelTime 화면 다섯 장. 포스터가 걸린 로비, 좌석 선택, 찢는 선이 그려진 티켓, 상영 중 남은 시간, 티켓북" /></a>
+
 ## 썸스탭
 
-<a href="https://github.com/1jsjs/thumbstap"><img src="./assets/cutaway/thumbstap.png" width="100%" alt="썸스탭 소개 그림. 엄지 접촉 형태를 판별하고 보정한 뒤 앱 목록을 여는 과정을 분해해 표현했습니다." /></a>
+<a href="https://github.com/1jsjs/thumbstap"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/thumbstap-light.svg" />
+  <img src="./assets/pixel/thumbstap-dark.svg" width="100%" alt="썸스탭 픽셀 그림. 트랙패드에 닿은 엄지 자국이 앱 목록을 엽니다" />
+</picture></a>
 
 트랙패드를 엄지로 두 번 탭하면 앱 목록이 열립니다. 혼자 설계하고 개발해 공개한 macOS 앱입니다.
 
@@ -43,7 +57,10 @@
 
 ## 소비 재판소
 
-<a href="https://github.com/1jsjs/sobi-tribunal"><img src="./assets/cutaway/sobi.png" width="100%" alt="소비 재판소 소개 그림. 실제 돼지 판사와 법정 디자인을 바탕으로 증거 제출, 심문, 판정 규칙과 설명을 표현했습니다." /></a>
+<a href="https://github.com/1jsjs/sobi-tribunal"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/sobi-light.svg" />
+  <img src="./assets/pixel/sobi-dark.svg" width="100%" alt="소비 재판소 픽셀 그림. 판사석의 돼지 판사와 의사봉, 영수증, 도장 찍힌 판결문" />
+</picture></a>
 
 돼지 판사가 내 소비를 심문합니다. 소비 사진을 올리고 질문에 답하면, 판결을 통해 소비 습관을 돌아볼 수 있습니다.
 
@@ -57,7 +74,10 @@
 
 ## 스픽업
 
-<a href="https://github.com/eecczz/speech-coach"><img src="./assets/cutaway/speakup.png" width="100%" alt="스피크업 소개 그림. 음성·전사 구간이 코칭 피드백, 녹화 다시 보기, MP4 내보내기로 연결됩니다." /></a>
+<a href="https://github.com/eecczz/speech-coach"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/speakup-light.svg" />
+  <img src="./assets/pixel/speakup-dark.svg" width="100%" alt="스픽업 픽셀 그림. 한 구간이 표시된 음성 파형이 코칭 메모와 다시 보기 화면으로 이어집니다" />
+</picture></a>
 
 피드백을 받은 장면을 녹화 영상에서 다시 확인할 수 있는 말하기 코칭 서비스입니다.
 
@@ -71,7 +91,10 @@ JBNU AI·SW 경진대회 SW부문 동상.
 
 ## 비스프레소
 
-<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><img src="./assets/cutaway/vispresso.png" width="100%" alt="비스프레소 소개 그림. 원본 영상, 선택 구간, 편집 타임라인을 서로 맞물리는 화면 층으로 표현했습니다." /></a>
+<a href="https://github.com/Me1e/jbnu_capstone_vispresso"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/vispresso-light.svg" />
+  <img src="./assets/pixel/vispresso-dark.svg" width="100%" alt="비스프레소 픽셀 그림. 원본 미리 보기 아래에 선택한 구간과 시작·끝 손잡이, 재생 위치가 있는 타임라인" />
+</picture></a>
 
 전주MBC 산학 프로젝트로 만든 영상 편집 도구입니다. AI가 추천한 구간을 편집자가 확인하고 조정할 수 있습니다.
 
@@ -83,7 +106,7 @@ SW캡스톤디자인 경진대회 우수상.
 
 [검수 화면](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/components/job-space/segment-review-v2.tsx) · [타임라인 조작](https://github.com/Me1e/jbnu_capstone_vispresso/blob/9a8ae50/src/lib/editor-timeline.ts) · [상세 보기](https://parkjinsu.com/portfolio.html#vispresso)
 
-<sub>ReelTime 이미지는 실제 앱 화면입니다. 나머지 이미지는 각 프로젝트의 화면과 기능을 바탕으로 만든 소개 그림입니다. 실제 구현은 연결된 코드에서 확인할 수 있습니다.</sub>
+<sub>픽셀 그림은 각 프로젝트의 화면을 바탕으로 이 페이지용으로 그렸습니다. ReelTime 화면은 실제 앱 화면입니다. 구현은 코드 링크에서 확인할 수 있습니다.</sub>
 
 ## 사용하는 기술
 
@@ -100,8 +123,15 @@ AI API와 배포: OpenAI, Gemini, Amazon Bedrock, EC2, S3, Docker
 
 </details>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=light&v=2026-12-04" />
+  <img src="https://www.gitskins.com/api/section/studio-log?username=1jsjs&mode=dark&v=2026-12-04" width="100%" alt="최근 26주 기여 기록과 연속 기록, 올해 합계" />
+</picture>
+
 ---
 
 AI 서비스 개발이나 풀스택 인턴 자리를 찾고 있습니다.
 
 [연락하기](mailto:jinsu.build@gmail.com) &nbsp; / &nbsp; [이력서 보기](https://parkjinsu.com/resume.html)
+
+<sub>작업실, 소개 카드, 숫자 띠, 활동 기록은 <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=1jsjs">GitSkins</a>의 Pixel Studio입니다.</sub>

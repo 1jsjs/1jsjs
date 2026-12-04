@@ -2,6 +2,15 @@
 
 The selected direction is **Cutaway**: show the interaction and the part Jinsu implemented as an exploded software model. The three composition studies are in [DIRECTIONS.md](./DIRECTIONS.md).
 
+## Pixel scenes (December 2026)
+
+The header is now the Pixel Studio room from GitSkins, so the project images were redrawn to match it.
+
+- `assets/pixel/{reeltime,thumbstap,sobi,speakup,vispresso}-{dark,light}.svg` are hand-coded pixel scenes on a 220 x 70 grid (4 px units, 880 x 280). They reuse the room's wall, floor, cream nameplate and accent colors.
+- `design/px.py` is the small canvas and 5 x 7 bitmap font; `design/scenes.py` draws the five scenes. Regenerate with `python3 design/scenes.py assets/pixel`.
+- The four generated cutaway illustrations are no longer shown on the profile. `assets/cutaway/reeltime.png` (real screenshots) still is, under the ReelTime text.
+- The room, About card, stats and activity log are served by GitSkins at view time; everything else is static.
+
 ## Production assets
 
 - `assets/hero-{light,dark}.svg` and the corresponding `-ko.svg` headers contain exact, outlined English/Korean typography.
