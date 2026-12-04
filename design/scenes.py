@@ -166,6 +166,18 @@ def vispresso(p):
     c.text(10, 30, 'IN 00:31', p['hint']); c.text(62, 30, 'OUT 00:58', p['hint'])
     return c, 'Vispresso: a source preview above a timeline with a selected clip, in and out handles and a playhead'
 
+CAT = ["G.....G.....",
+       "GG...GG.....",
+       "GGGGGGG.....",
+       "GYGGGYG.....",
+       "GGGNGGG.....",
+       ".GGGGG......",
+       ".GDGDG......",
+       "GGWWWGG.....",
+       "GGWWWGG...G.",
+       "GGWWWGG...G.",
+       "GGGGGGG..GG.",
+       "GGGGGGGGGG.."]
 def shelf_objects(c, p, cx, sy):
     """One object per project, standing on a shelf whose top is at sy."""
     y = sy-16
@@ -226,6 +238,8 @@ def header(p):
     # film poster leaning on the wall (the print from ReelTime's lobby)
     c.rect(14, 74, 26, 24, p['ink']); c.rect(15, 75, 24, 22, '#2456b8')
     c.text(18, 80, '132', '#f2cc60'); c.rect(18, 90, 14, 1, '#c9d1d9'); c.rect(18, 93, 9, 1, '#c9d1d9')
+    # a gray cat sitting by the poster
+    c.sprite(54, 74, CAT, {'G': '#8b93a1', 'D': '#5b6472', 'Y': '#f2cc60', 'N': '#f4a6b8', 'W': '#f5f0d8'}, 2)
     # desk
     dx, dy = 92, 84
     c.rect(dx, dy, 122, 3, p['wood2']); c.rect(dx+2, dy+3, 118, 2, p['wood'])
@@ -241,7 +255,7 @@ def header(p):
     c.rect(124, dy-12, 9, 12, p['ink']); c.rect(125, dy-11, 7, 10, '#0b0e14')
     c.rect(127, dy-9, 3, 1, '#f4e9d4'); c.rect(127, dy-7, 3, 1, '#f4e9d4'); c.rect(126, dy-3, 5, 1, RED)
     c.rect(103, dy-8, 9, 8, p['ink']); c.rect(112, dy-6, 2, 4, p['ink']); c.rect(104, dy-7, 7, 7, '#f5f0d8'); c.rect(105, dy-6, 5, 1, '#6b4a32')
-    return c, "Jinsu Park's room: a nameplate, a shelf holding one object for each project, a film poster, a window and a desk with a monitor, a trackpad and a phone"
+    return c, "Jinsu Park's room: a nameplate, a shelf holding one object for each project, a film poster, a gray cat, a window and a desk with a monitor, a trackpad and a phone"
 
 if __name__ == '__main__':
     out = sys.argv[1]

@@ -2,7 +2,7 @@
 
 <a href="https://parkjinsu.com"><picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/pixel/header-light.svg" />
-  <img src="./assets/pixel/header-dark.svg" width="100%" alt="픽셀로 그린 박진수의 방. 선반에 프로젝트마다 하나씩 티켓, 트랙패드, 돼지 판사, 음성 파형, 영상 클립이 놓여 있고, 아래에는 영화 포스터와 모니터·트랙패드·아이폰이 놓인 책상이 있습니다." />
+  <img src="./assets/pixel/header-dark.svg" width="100%" alt="픽셀로 그린 박진수의 방. 선반에 프로젝트마다 하나씩 티켓, 트랙패드, 돼지 판사, 음성 파형, 영상 클립이 놓여 있고, 아래에는 영화 포스터, 회색 고양이, 그리고 모니터·트랙패드·아이폰이 놓인 책상이 있습니다." />
 </picture></a>
 
 <br/>
